@@ -1,0 +1,802 @@
+[
+  {
+    "question_id": 0,
+    "db_id": "california_schools",
+    "question": "Among schools with a school-level SAT excellence rate above 0.3, what is the highest ages-5-17 free-meal eligibility rate?",
+    "evidence": "SAT excellence rate is the share of test takers scoring at least 1500.",
+    "SQL": "SELECT MAX(1.0 * f.`Free Meal Count (Ages 5-17)` / f.`Enrollment (Ages 5-17)`) FROM frpm AS f JOIN satscores AS s ON s.cds = f.CDSCode WHERE s.rtype = 'S' AND s.NumTstTakr > 0 AND f.`Enrollment (Ages 5-17)` > 0 AND 1.0 * s.NumGE1500 / s.NumTstTakr > 0.3",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 2,
+    "db_id": "california_schools",
+    "question": "For the five schools with ownership code 66 and the largest K-12 free-or-reduced-price meal counts, give each school's K-12 eligible meal rate rounded to six decimal places.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(1.0 * f.\"FRPM Count (K-12)\" / NULLIF(f.\"Enrollment (K-12)\", 0), 6) FROM frpm AS f JOIN schools AS s ON s.CDSCode = f.CDSCode WHERE s.SOC = '66' AND f.\"FRPM Count (K-12)\" IS NOT NULL AND f.\"Enrollment (K-12)\" > 0 ORDER BY f.\"FRPM Count (K-12)\" DESC, s.CDSCode LIMIT 5",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 3,
+    "db_id": "california_schools",
+    "question": "What is the ratio of merged Unified School District schools in Orange County to merged Elementary School District schools?",
+    "evidence": "",
+    "SQL": "SELECT CAST(SUM(CASE WHEN DOC = 54 THEN 1 ELSE 0 END) AS REAL) / SUM(CASE WHEN DOC = 52 THEN 1 ELSE 0 END) FROM schools WHERE StatusType = 'Merged' AND County = 'Orange'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 4,
+    "db_id": "california_schools",
+    "question": "What are the mailing street address and name of the school with the seventh-highest recorded average mathematics score?",
+    "evidence": "",
+    "SQL": "SELECT sc.MailStreet, sc.School FROM satscores AS sat JOIN schools AS sc ON sc.CDSCode = sat.cds WHERE sat.rtype = 'S' AND sat.AvgScrMath IS NOT NULL ORDER BY sat.AvgScrMath DESC, sat.cds LIMIT 1 OFFSET 6",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 6,
+    "db_id": "california_schools",
+    "question": "Which schools served a grade span of Kindergarten to 9th grade in the county of Los Angeles and what is its Percent (%) Eligible FRPM (Ages 5-17)?",
+    "evidence": "FRPM eligibility percentage is free-or-reduced-price meal recipients divided by same-age-band enrollment, times 100.",
+    "SQL": "SELECT T2.School, T1.`FRPM Count (Ages 5-17)` * 100 / T1.`Enrollment (Ages 5-17)` FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Los Angeles' AND T2.GSserved = 'K-9'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 7,
+    "db_id": "california_schools",
+    "question": "What is the Percent (%) Eligible Free (K-12) in the school administered by an administrator whose first name is Alusine. List the district code of the school.",
+    "evidence": "K-12 free-meal eligibility percentage is K-12 free-meal recipients divided by K-12 enrollment, times 100.",
+    "SQL": "SELECT T1.`Free Meal Count (K-12)` * 100 / T1.`Enrollment (K-12)`, T1.`District Code` FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.AdmFName1 = 'Alusine'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 9,
+    "db_id": "california_schools",
+    "question": "I'm comparing three high schools in Alameda County and want to focus on the one with the biggest student body. The schools have these CDS codes: 1751010130583, 1612910137588, and 1611760134270. Which of these three schools has the highest enrollment of students aged 5-17? Please give me the 5-digit NCES school identification number for that school. If two or more of them tie for the highest enrollment, give me the NCES identification number of each tied school.",
+    "evidence": "NCES school identification number: the 5-digit school-level NCES identifier. Enrollment (Ages 5-17): the number of students aged 5 through 17 enrolled at the school.",
+    "SQL": "SELECT T1.NCESSchool FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE CAST(T2.CDSCode AS INTEGER) IN (1751010130583, 1612910137588, 1611760134270) AND T2.`Enrollment (Ages 5-17)` = (SELECT MAX(f.`Enrollment (Ages 5-17)`) FROM frpm AS f WHERE CAST(f.CDSCode AS INTEGER) IN (1751010130583, 1612910137588, 1611760134270))",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 18,
+    "db_id": "california_schools",
+    "question": "I'm comparing schools in San Francisco. How many public schools with a San Francisco mailing city had an average total SAT score of at least 1500? Please count only schools whose district type is 'Unified School District', 'High School District', 'Elementary School District', or 'County Office of Education (COE)' - exclude any other district type. I just need the single count of qualifying schools.",
+    "evidence": "A school's total SAT score is the sum of its average reading, average math, and average writing scores; a school's mailing city is the city in its mailing address.",
+    "SQL": "SELECT COUNT(*) AS n FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.MailCity = 'San Francisco' AND T2.DOCType IN ('Unified School District', 'High School District', 'Elementary School District', 'County Office of Education (COE)') AND (T1.AvgScrRead + T1.AvgScrMath + T1.AvgScrWrite) >= 1500",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 19,
+    "db_id": "california_schools",
+    "question": "What is the lowest grade level at which any school in our district begins serving students? If several schools tie at the lowest grade, just report that single grade level for the whole district. Our district is NCES district ID 0632640.",
+    "evidence": "'P' stands for preschool.",
+    "SQL": "SELECT T1.`Low Grade` AS lowest_grade FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.NCESDist = '0632640' ORDER BY (T1.`Low Grade` = 'P') DESC, (T1.`Low Grade` = 'K') DESC, CAST(T1.`Low Grade` AS INTEGER), T1.`Low Grade` LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 21,
+    "db_id": "california_schools",
+    "question": "For the 2014-2015 academic year, what was the average number of enrolled students aged 5 to 17 eligible for free or reduced price meals per Youth Authority school? Count every Youth Authority school regardless of its status (active, closed, or merged), and treat a Youth Authority school with no meal-program record as zero. Please give me just that one number, rounded to two decimal places.",
+    "evidence": "A Youth Authority school is a school the state directory classifies as a Youth Authority Facility.",
+    "SQL": "SELECT ROUND(SUM(COALESCE(T1.`FRPM Count (Ages 5-17)`, 0.0)) * 1.0 / COUNT(T2.CDSCode), 2) AS avg_frpm_ages_5_17 FROM schools AS T2 LEFT JOIN frpm AS T1 ON T1.CDSCode = T2.CDSCode WHERE T2.SOCType LIKE '%Youth Authority%'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 22,
+    "db_id": "california_schools",
+    "question": "I have a school's CDS code from a separate list of Alameda County schools on Breakfast Provision 2, and I need to confirm which school it is. For the school with CDS code 1612590136051, please give me the school name and the educational instruction level name. This CDS code identifies exactly one school, so return only that school.",
+    "evidence": "Breakfast Provision 2: the NSLP provision status category the school participates in. CDS code 1612590136051: the school identifier being asked about.",
+    "SQL": "SELECT s.School, s.EILName FROM schools AS s INNER JOIN frpm AS f ON s.CDSCode = f.CDSCode WHERE f.`NSLP Provision Status` = 'Breakfast Provision 2' AND f.`County Name` = 'Alameda' AND CAST(s.CDSCode AS INTEGER) = 1612590136051",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 28,
+    "db_id": "california_schools",
+    "question": "I'm putting together a brief on SAT participation among California's larger public schools. How many individual named school sites in the state with a K-12 enrollment over 500 and a highest grade served of 8 or below had no SAT test takers? I just need the school_count, a single whole number. Please count a school as an individual school site with a name - district and county offices of education are not schools. Include every qualifying school site statewide even if it shows no SAT results at all; such a site simply had no test takers. By highest grade served I mean the top grade level the school serves, as a grade number from 1 through 12.",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) AS school_count FROM schools AS s JOIN frpm AS f ON f.CDSCode = s.CDSCode LEFT JOIN satscores AS t ON t.cds = s.CDSCode WHERE s.School IS NOT NULL AND f.`Enrollment (K-12)` > 500 AND CAST(f.`High Grade` AS INTEGER) BETWEEN 1 AND 8 AND COALESCE(t.NumTstTakr, 0) = 0",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 49,
+    "db_id": "card_games",
+    "question": "List the IDs of borderless card printings for which Card Kingdom lacks a regular-version listing or a foil-version listing.",
+    "evidence": "",
+    "SQL": "SELECT id FROM cards WHERE borderColor = 'borderless' AND (cardKingdomId IS NULL OR cardKingdomFoilId IS NULL) ORDER BY id",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 50,
+    "db_id": "card_games",
+    "question": "Which distinct combinations of card name, artist, and promotional-printing flag occur among the printings tied for the most rulings?",
+    "evidence": "",
+    "SQL": "WITH ruling_counts AS ( SELECT uuid, COUNT(*) AS n FROM rulings GROUP BY uuid ), max_count AS ( SELECT MAX(n) AS n FROM ruling_counts ) SELECT DISTINCT c.name, c.artist, c.isPromo FROM cards AS c JOIN ruling_counts AS rc ON c.uuid = rc.uuid JOIN max_count AS mx ON rc.n = mx.n ORDER BY c.name, c.artist, c.isPromo",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 51,
+    "db_id": "card_games",
+    "question": "What percentage of all card printings have a Simplified Chinese translation? Round to two decimals.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(100.0 * (SELECT COUNT(DISTINCT c.uuid) FROM cards AS c JOIN foreign_data AS f ON f.uuid = c.uuid WHERE f.language = 'Chinese Simplified') / NULLIF((SELECT COUNT(*) FROM cards), 0), 2)",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 52,
+    "db_id": "card_games",
+    "question": "What rules text is printed on Benalish Knight? Return the distinct text as one line.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT REPLACE(text, CHAR(10), ' ') FROM cards WHERE name = 'Benalish Knight' AND text IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 54,
+    "db_id": "card_games",
+    "question": "What are the cards belong to duel deck a? List the ID.",
+    "evidence": "",
+    "SQL": "SELECT id FROM cards WHERE duelDeck = 'a'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 55,
+    "db_id": "card_games",
+    "question": "How many distinct white-bordered card printings are banned in at least one play format?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(DISTINCT c.id) FROM cards AS c JOIN legalities AS l ON l.uuid = c.uuid WHERE l.status = 'Banned' AND c.borderColor = 'white'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 56,
+    "db_id": "card_games",
+    "question": "How many distinct card printings with no recorded power value or a variable power expression have at least one ruling mentioning 'triggered ability'?",
+    "evidence": "An asterisk anywhere in a power expression denotes variable power.",
+    "SQL": "SELECT Count(DISTINCT T1.id) FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power LIKE '%*%') AND T2.text LIKE '%triggered ability%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 57,
+    "db_id": "card_games",
+    "question": "What percentage of cards with format commander and legal status do not have a content warning?",
+    "evidence": "",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T1.hasContentWarning = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.format = 'commander' AND T2.status = 'Legal'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 59,
+    "db_id": "card_games",
+    "question": "Among the sets in the block \"Ice Age\", how many of them have an Italian translation?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(DISTINCT T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.code WHERE T1.block = 'Ice Age' AND T2.language = 'Italian' AND T2.translation IS NOT NULL",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 61,
+    "db_id": "card_games",
+    "question": "Which play format has the most banned card-printing records? Give that format and the distinct names of its banned cards.",
+    "evidence": "",
+    "SQL": "SELECT format, name FROM ( SELECT l.format, c.name, MIN(c.uuid) AS sort_uuid FROM legalities AS l JOIN cards AS c ON c.uuid = l.uuid WHERE l.status = 'Banned' AND l.format = ( SELECT format FROM legalities WHERE status = 'Banned' GROUP BY format ORDER BY COUNT(*) DESC, format LIMIT 1 ) GROUP BY l.format, c.name ) AS banned_names ORDER BY sort_uuid",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 62,
+    "db_id": "card_games",
+    "question": "I collect promotional printings and play Brawl. How many different creature cards that have a promotional printing can serve as a Brawl commander? I just want a single number back.",
+    "evidence": "A promotional printing is a printing of a card made as a promotion, as opposed to a regular set printing. Brawl is a Magic: The Gathering format; the deck's commander is the card that leads it, and only certain cards are legal as a Brawl commander.",
+    "SQL": "SELECT COUNT(DISTINCT name) AS creature_cards_legal_brawl_commanders FROM cards WHERE isPromo = 1 AND instr(types, 'Creature') > 0 AND instr(leadershipSkills, '''brawl'': True') > 0",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 64,
+    "db_id": "card_games",
+    "question": "How many black-border cards with power 10 or greater are available on Magic: The Gathering Online? I just want a single number.",
+    "evidence": "Black-border cards are the tournament-legal Magic cards, excluding the joke silver-bordered sets. Power is the first number in the lower-right corner of a creature card.",
+    "SQL": "SELECT COUNT(id) FROM cards WHERE borderColor = 'black' AND availability LIKE '%mtgo%' AND CAST(power AS INTEGER) >= 10",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 67,
+    "db_id": "card_games",
+    "question": "How many rulings were issued for Mishra's Factory on the latest date any ruling for it exists? By \"latest date\" I mean the most recent calendar date on which any ruling for the card exists, and by Mishra's Factory I mean the card by that name across all of its printings. I only want that count.",
+    "evidence": "ruling: an official rules statement issued for a card on a given date",
+    "SQL": "SELECT COUNT(DISTINCT T2.text) AS ruling_count FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Mishra''s Factory' AND T2.date = (SELECT MAX(T4.date) FROM cards AS T3 INNER JOIN rulings AS T4 ON T3.uuid = T4.uuid WHERE T3.name = 'Mishra''s Factory')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 72,
+    "db_id": "card_games",
+    "question": "I'm brewing and looking for cards that combine two keyword abilities. How many cards in the collection have both Flying and Cycling? Note that each printing counts as its own card, and a card only counts if it has both keywords.",
+    "evidence": "Flying and Cycling are keyword abilities in Magic: The Gathering.",
+    "SQL": "SELECT COUNT(*) AS card_count FROM cards WHERE instr(',' || keywords || ',', ',' || 'Flying' || ',') > 0 AND instr(',' || keywords || ',', ',' || 'Cycling' || ',') > 0",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 78,
+    "db_id": "card_games",
+    "question": "I'm preparing localized set icon assets and need to know the foreign-language name coverage of every Magic: The Gathering set released in 2020. For each set released in 2020 (meaning its release date falls within the calendar year 2020), please give me the set's name, its keyrune code, and the number of languages in which the set has an official translated name. Nothing else.",
+    "evidence": "keyrune code: the code for the set's image icon; official translated name: the set's name rendered in a foreign language by the game's publisher.",
+    "SQL": "SELECT s.name, s.keyruneCode, COUNT(DISTINCT st.language) AS translated_languages FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE strftime('%Y', s.releaseDate) = '2020' GROUP BY s.id, s.name, s.keyruneCode ORDER BY s.name",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 86,
+    "db_id": "card_games",
+    "question": "Among the Commander-leadable cards that the Card Kingdom catalog lists for both a foil printing and a regular non-foil printing – cards listed for only one of the two printings don't count – I want the single most recent card frame year (the latest calendar year among the frame versions), and the count of cards in that group whose frame version is that year. Please return just that one row: the frame year and its card count.",
+    "evidence": "A card 'may lead a Commander deck' if it can be the deck's commander – the one card that leads the deck and sets its color identity – not merely be included among the deck's other cards.",
+    "SQL": "WITH cmd AS (SELECT frameVersion, substr(leadershipSkills, instr(leadershipSkills, 'commander')) AS tail FROM cards WHERE cardKingdomId IS NOT NULL AND cardKingdomFoilId IS NOT NULL) SELECT frameVersion AS frame_year, COUNT(*) AS card_count FROM cmd WHERE substr(tail, length('commander') + length('True'), length('True')) = 'True' GROUP BY frameVersion ORDER BY CAST(frameVersion AS INTEGER) DESC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 94,
+    "db_id": "card_games",
+    "question": "Among the Magic: The Gathering cards whose watermark is one of the ten Ravnica guild symbols (Azorius, Boros, Dimir, Golgari, Gruul, Izzet, Orzhov, Rakdos, Selesnya, Simic), which guild has the most cards that were printed in another language, and how many of that guild's cards is that? If several guilds tie for the most, give me each tied guild along with the number.",
+    "evidence": "A Ravnica guild is the guild a card's watermark belongs to; a card 'printed in another language' is a card that exists in a language edition other than English.",
+    "SQL": "WITH counted AS (SELECT c.watermark AS guild, COUNT(DISTINCT c.uuid) AS number_of_cards FROM cards AS c INNER JOIN foreign_data AS f ON f.uuid = c.uuid WHERE c.watermark IN ('azorius','boros','dimir','golgari','gruul','izzet','orzhov','rakdos','selesnya','simic') GROUP BY c.watermark) SELECT guild, number_of_cards FROM counted WHERE number_of_cards = (SELECT MAX(number_of_cards) FROM counted) ORDER BY guild",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 96,
+    "db_id": "card_games",
+    "question": "I'm cataloguing modern-frame printings. How many different cards that have a text box were printed with a frame version of 2015 or a later year? I just need that single count.",
+    "evidence": "Frame version: the version of the card frame style, given as the year the frame style was introduced.",
+    "SQL": "SELECT COUNT(DISTINCT name) AS number_of_cards FROM cards WHERE isTextless = 0 AND CAST(frameVersion AS INTEGER) >= 2015",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 116,
+    "db_id": "card_games",
+    "question": "I'm researching Magic: The Gathering's basic land card Swamp. How many foreign languages has it been printed in over its entire history? Count all printings across every set and year.",
+    "evidence": "Swamp is the name of a Magic: The Gathering card.",
+    "SQL": "SELECT COUNT(DISTINCT fd.language) AS language_count FROM foreign_data fd JOIN cards c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 118,
+    "db_id": "codebase_community",
+    "question": "What is the display name of the user who last edited the post \"Examples for teaching: Correlation does not mean causation\"?",
+    "evidence": "",
+    "SQL": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T1.Title = 'Examples for teaching: Correlation does not mean causation'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 119,
+    "db_id": "codebase_community",
+    "question": "Which users made exactly one history entry on at least one post with at least 1,000 views? Return their distinct user IDs.",
+    "evidence": "",
+    "SQL": "WITH once_per_post AS (SELECT h.PostId, h.UserId FROM postHistory AS h JOIN posts AS p ON p.Id = h.PostId WHERE p.ViewCount >= 1000 AND h.UserId IS NOT NULL GROUP BY h.PostId, h.UserId HAVING COUNT(*) = 1) SELECT DISTINCT UserId FROM once_per_post ORDER BY UserId",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 122,
+    "db_id": "codebase_community",
+    "question": "Which post created in 2010 had the most favorites? Return its post ID and its owner's display name.",
+    "evidence": "",
+    "SQL": "SELECT p.Id, u.DisplayName FROM posts AS p JOIN users AS u ON p.OwnerUserId = u.Id WHERE SUBSTR(p.CreaionDate, 1, 4) = '2010' AND p.FavoriteCount IS NOT NULL ORDER BY p.FavoriteCount DESC, p.Id ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 123,
+    "db_id": "codebase_community",
+    "question": "Give the view count of the post titled 'Computer game datasets' and the display name of its last editor.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT p.ViewCount, u.DisplayName FROM posts AS p JOIN users AS u ON u.Id = p.LastEditorUserId WHERE LOWER(p.Title) = LOWER('Computer game datasets')",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 124,
+    "db_id": "codebase_community",
+    "question": "Give the text and author's display name for the latest ten comments on the post titled 'Analysing wind data with R', newest comment first.",
+    "evidence": "",
+    "SQL": "SELECT c.Text, u.DisplayName FROM comments AS c JOIN posts AS p ON c.PostId = p.Id LEFT JOIN users AS u ON c.UserId = u.Id WHERE p.Title = 'Analysing wind data with R' ORDER BY c.CreationDate DESC, c.Id DESC LIMIT 10",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 126,
+    "db_id": "codebase_community",
+    "question": "Among comments attached to existing posts with exactly one comment record in the data, how many have a score of zero?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) FROM comments AS c JOIN posts AS p ON p.Id = c.PostId WHERE c.Score = 0 AND c.PostId IN (SELECT x.PostId FROM comments AS x GROUP BY x.PostId HAVING COUNT(*) = 1)",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 131,
+    "db_id": "codebase_community",
+    "question": "I'm profiling the authors behind poorly received R posts to see if they tend to be low-reputation members. Can you give me the average reputation of the users who own posts tagged with the R tag that have a score below 20? Just the single number, rounded to the nearest whole number.",
+    "evidence": "'r' is the tag used on this site for the R programming language for statistical computing.",
+    "SQL": "SELECT ROUND(AVG(u.Reputation)) AS avg_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score < 20 AND p.Tags LIKE '%' || '<' || 'r' || '>' || '%')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 132,
+    "db_id": "codebase_community",
+    "question": "I'm putting together the yearly activity report with a Germany-focused breakdown of who did the editing, covering posts created in calendar year 2012. For the 2012 posts whose last editor is a user based in Germany, I need the total score; and for all other posts created in 2012, I need their total score as well. Also, how many Germany-based users were the last editor of at least one 2012 post, and what their combined reputation is, as shown on their profiles. A user based in Germany is one whose profile location is in Germany.",
+    "evidence": "A post's last editor is the user who made its most recent edit.",
+    "SQL": "WITH posts_2012 AS (SELECT Id, Score, LastEditorUserId AS EditorId FROM posts WHERE CreaionDate >= '2012-01-01' AND CreaionDate < '2013-01-01'), german_editors AS (SELECT DISTINCT u.Id, u.Reputation FROM posts_2012 p JOIN users u ON u.Id = p.EditorId WHERE u.Location LIKE '%Germany%') SELECT (SELECT SUM(p.Score) FROM posts_2012 p JOIN german_editors g ON g.Id = p.EditorId) AS german_edited_score, (SELECT SUM(Score) FROM posts_2012 WHERE EditorId IS NULL OR EditorId NOT IN (SELECT Id FROM german_editors)) AS remaining_score, (SELECT COUNT(*) FROM german_editors) AS editor_count, (SELECT SUM(Reputation) FROM german_editors) AS editor_reputation",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 133,
+    "db_id": "codebase_community",
+    "question": "I'm reviewing R-language activity on the site. I'd like to gauge the standing of the community members behind the highly-rated R posts: what is the combined reputation of the users who own a post with a score of exactly 10 that carries the R programming language tag? Please return just that single number. Note that by R I mean the R programming language tag specifically, not any other tag or value that just happens to contain the letter r.",
+    "evidence": "",
+    "SQL": "SELECT SUM(u.Reputation) AS combined_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND p.Tags LIKE '%' || '<' || 'R' || '>' || '%')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 135,
+    "db_id": "codebase_community",
+    "question": "What is the total score of the questions tagged 'r' that link to the question titled \"A Probability distribution value exceeding 1 is OK?\"? I only need the total score of those linking questions.",
+    "evidence": "'r' here means the R programming language for statistical computing, not the letter on its own.",
+    "SQL": "WITH target AS (SELECT Id FROM posts WHERE Title = 'A Probability distribution value exceeding 1 is OK?'), linkers AS (SELECT DISTINCT pl.PostId AS pid FROM postLinks pl INNER JOIN target tg ON pl.RelatedPostId = tg.Id) SELECT SUM(p.Score) AS total_score FROM linkers l INNER JOIN posts p ON p.Id = l.pid WHERE EXISTS (SELECT 1 FROM tags t WHERE t.TagName = 'r' AND p.Tags LIKE '%' || '<' || t.TagName || '>' || '%')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 140,
+    "db_id": "codebase_community",
+    "question": "I'm putting together a summary of how active badge-holders present themselves on the site. How many different display names appear among the adult users who obtained the Supporter badge? By adult I mean age 19 to 65 inclusive, and please cover all time. I just need that one number.",
+    "evidence": "NaN stands for a user who never set a display name.",
+    "SQL": "SELECT COUNT(DISTINCT CASE WHEN u.DisplayName IS NULL OR u.DisplayName = 'NaN' THEN NULL ELSE u.DisplayName END) AS different_display_names FROM users AS u INNER JOIN badges AS b ON u.Id = b.UserId WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 146,
+    "db_id": "codebase_community",
+    "question": "For each month of 2010, how many posts that have no more than two answers received a link during that month? A month with none counts as zero. Give me the average across all twelve months of 2010, rounded to two decimals.",
+    "evidence": "A link is a recorded connection that associates one post with another post of the site.",
+    "SQL": "SELECT ROUND(CAST(SUM(month_cnt) AS REAL) / 12, 2) AS average FROM (SELECT STRFTIME('%m', T1.CreationDate) AS mon, COUNT(DISTINCT T1.PostId) AS month_cnt FROM postLinks AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.AnswerCount <= 2 AND STRFTIME('%Y', T1.CreationDate) = '2010' GROUP BY mon)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 156,
+    "db_id": "debit_card_specializing",
+    "question": "I'm preparing a loyalty review of our steadily active customers in 2013. For each currency, I'd like to know how many customers bought fuel in every month from January through November 2013, with both January and November included. Please give me the currency and that customer count. If several currencies tie, list them all – no ranking needed.",
+    "evidence": "Consumption means the total fuel a customer purchased in a month on their fuel card; a customer counts for a month if they had any consumption that month.",
+    "SQL": "WITH RECURSIVE months(m) AS (SELECT '201301' UNION ALL SELECT CAST(CAST(m AS INTEGER) + 1 AS TEXT) FROM months WHERE m < '201311'), steady AS (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = (SELECT COUNT(*) FROM months)) SELECT c.Currency, COUNT(*) AS customers FROM steady s JOIN customers c ON c.CustomerID = s.CustomerID GROUP BY c.Currency",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 161,
+    "db_id": "debit_card_specializing",
+    "question": "I'm sizing a premium offer for our heaviest corporate fuel buyers ahead of renewals. How many KAM-segment customers paying in CZK had total fuel consumption above 1 million (1,000,000) in calendar year 2013? I just need that number of customers.",
+    "evidence": "KAM is one of our client segments.",
+    "SQL": "SELECT COUNT(*) AS customer_count FROM (SELECT T2.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T1.Segment = 'KAM' AND T2.Date LIKE '2013%' GROUP BY T2.CustomerID HAVING SUM(T2.Consumption) > 1000000)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 163,
+    "db_id": "european_football_2",
+    "question": "Which away teams are tied for the most away wins in the Scottish Premier League 2009/2010 season?",
+    "evidence": "",
+    "SQL": "WITH wins AS ( SELECT m.away_team_api_id, COUNT(*) AS n FROM Match AS m JOIN League AS l ON l.id = m.league_id WHERE l.name = 'Scotland Premier League' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id ) SELECT t.team_long_name FROM wins AS w JOIN Team AS t ON t.team_api_id = w.away_team_api_id WHERE w.n = (SELECT MAX(n) FROM wins) ORDER BY t.team_api_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 165,
+    "db_id": "european_football_2",
+    "question": "List the ten players taller than 180 cm with the highest mean recorded heading accuracy, highest first. Break mean ties by player API ID.",
+    "evidence": "",
+    "SQL": "SELECT p.player_name FROM Player AS p JOIN Player_Attributes AS a ON a.player_api_id = p.player_api_id WHERE p.height > 180 GROUP BY p.player_api_id, p.player_name ORDER BY AVG(a.heading_accuracy) DESC, p.player_api_id LIMIT 10",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 170,
+    "db_id": "european_football_2",
+    "question": "On what date did Kevin Constant first record his highest crossing score?",
+    "evidence": "",
+    "SQL": "SELECT pa.date FROM Player_Attributes AS pa JOIN Player AS p ON p.player_fifa_api_id = pa.player_fifa_api_id WHERE p.player_name = 'Kevin Constant' AND pa.crossing IS NOT NULL ORDER BY pa.crossing DESC, pa.date ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 171,
+    "db_id": "european_football_2",
+    "question": "Among players shorter than 180 cm, what percentage have at least one recorded overall rating above 70? Round to two decimal places.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.overall_rating > 70 THEN p.player_api_id END) / NULLIF(COUNT(DISTINCT p.player_api_id), 0), 2) FROM Player AS p LEFT JOIN Player_Attributes AS a ON a.player_api_id = p.player_api_id WHERE p.height < 180",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 195,
+    "db_id": "financial",
+    "question": "In which district did the female client born on 1976-01-29 open her account?",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT d.A2 FROM client AS c JOIN disp AS x ON x.client_id = c.client_id JOIN account AS a ON a.account_id = x.account_id JOIN district AS d ON d.district_id = a.district_id WHERE c.gender = 'F' AND c.birth_date = '1976-01-29' ORDER BY d.A2",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 197,
+    "db_id": "financial",
+    "question": "For the account associated with the loan dated 1993-07-05, what was the percentage increase in its recorded balance from 1993-03-22 to 1998-12-27?",
+    "evidence": "",
+    "SQL": "SELECT CAST((SUM(IIF(T3.date = '1998-12-27', T3.balance, 0)) - SUM(IIF(T3.date = '1993-03-22', T3.balance, 0))) AS REAL) * 100 / SUM(IIF(T3.date = '1993-03-22', T3.balance, 0)) FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN trans AS T3 ON T3.account_id = T2.account_id WHERE T1.date = '1993-07-05'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 198,
+    "db_id": "financial",
+    "question": "For accounts opened from 1995 through 2000 in East Bohemia districts, list each account ID and its statement-issuance frequency.",
+    "evidence": "",
+    "SQL": "SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 200,
+    "db_id": "financial",
+    "question": "For each account-disposition type other than OWNER found in districts with average salary above 8000 and at most 9000, give the type and the number of distinct associated accounts.",
+    "evidence": "",
+    "SQL": "SELECT d.type, COUNT(DISTINCT a.account_id) FROM district AS x JOIN account AS a ON a.district_id = x.district_id JOIN disp AS d ON d.account_id = a.account_id WHERE d.type <> 'OWNER' AND x.A11 > 8000 AND x.A11 <= 9000 GROUP BY d.type ORDER BY d.type",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 202,
+    "db_id": "financial",
+    "question": "How often does account 3 receive statements, and what is the recorded payment-purpose code for its scheduled payments totaling 3,539?",
+    "evidence": "",
+    "SQL": "SELECT T1.frequency, T2.k_symbol FROM account AS T1 INNER JOIN (SELECT account_id, k_symbol, SUM(amount) AS total_amount FROM `order` GROUP BY account_id, k_symbol) AS T2 ON T1.account_id = T2.account_id WHERE T1.account_id = 3 AND T2.total_amount = 3539",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 209,
+    "db_id": "financial",
+    "question": "I'm planning a card-offer mailing and want to gauge how affluent the home districts of certain clients are. Please give me one number: the average, over the districts where these clients live, of each district's average salary, rounded to two decimal places. The clients are account owners in central Bohemia who hold no credit card for their account. Two things to keep in mind: a client's district is the one recorded with the client, not the district of the account's branch; and a client counts as holding a card for an account if a card is linked to any disposition of that account, not just their own.",
+    "evidence": "OWNER is the disposition type marking an account's owner; DISPONENT marks other account users.",
+    "SQL": "WITH qualified AS (SELECT DISTINCT c.district_id FROM disp d JOIN client c ON c.client_id = d.client_id JOIN district dist ON c.district_id = dist.district_id WHERE d.type = 'OWNER' AND dist.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM card ca JOIN disp cd ON ca.disp_id = cd.disp_id WHERE cd.account_id = d.account_id)) SELECT ROUND(AVG(A11), 2) AS average_salary FROM district WHERE district_id IN (SELECT district_id FROM qualified)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 219,
+    "db_id": "financial",
+    "question": "I'm reviewing how our branches performed in 1996, and I'd like a picture of the money standing in accounts opened during that year, across the region that Litomerice belongs to (the region as given in the district table's region field).\n\nFor each district in that region where at least one account was opened in 1996 (openings counted by account creation date within the calendar year 1996), please give me:\n- the district name,\n- the number of accounts opened in 1996,\n- the average end-of-1996 balance of those accounts,\nwith rows ordered by district name.\n\nAlso give me:\n- the region-wide average end-of-1996 balance, taken across all those accounts (not as the mean of the district averages),\n- the district with the highest average end-of-1996 balance; if two districts tie, name the one that comes first alphabetically.\n\nBy end-of-1996 balance I mean the balance after the account's last transaction dated on or before 1996-12-31; transactions dated 1997 or later don't count, and if several transactions fall on that last date, the one with the highest transaction id is the one that matters. Please round all averages to two decimals.",
+    "evidence": "Balance means the balance after a transaction.",
+    "SQL": "WITH region AS (SELECT A3 AS r FROM district WHERE A2 = 'Litomerice'), op AS (SELECT a.account_id, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A3 = (SELECT r FROM region) AND a.date >= '1996-01-01' AND a.date < '1997-01-01'), lastd AS (SELECT t.account_id, MAX(t.date) AS md FROM trans t WHERE t.date <= '1996-12-31' AND t.account_id IN (SELECT account_id FROM op) GROUP BY t.account_id), lastt AS (SELECT l.account_id, MAX(t.trans_id) AS mt FROM lastd l JOIN trans t ON t.account_id = l.account_id AND t.date = l.md GROUP BY l.account_id), eb AS (SELECT x.account_id, tr.balance AS bal FROM lastt x JOIN trans tr ON tr.trans_id = x.mt), rd AS (SELECT d.A2 AS district_name, COUNT(*) AS accounts_opened_in_1996, AVG(e.bal) AS raw_avg FROM op o JOIN district d ON d.district_id = o.district_id JOIN eb e ON e.account_id = o.account_id GROUP BY d.district_id, d.A2) SELECT rd.district_name, rd.accounts_opened_in_1996, ROUND(rd.raw_avg, 2) AS average_end_of_1996_balance, (SELECT ROUND(AVG(bal), 2) FROM eb) AS region_average_end_of_1996_balance, (SELECT district_name FROM rd ORDER BY raw_avg DESC, district_name ASC LIMIT 1) AS district_with_highest_average_end_of_1996_balance FROM rd ORDER BY rd.district_name",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 220,
+    "db_id": "financial",
+    "question": "I want to check whether our biggest short-term loans cluster in populous branch districts and how well-off those areas are. Looking at 24-month loans on accounts with weekly statement issuance, take the ten largest loans ranked by approved amount from highest to lowest — if two loans have the same amount, the one with the smaller loan id ranks first, and ranking continues consecutively after a tie. The district of a loan is the district where the branch managing the loan account is located. Among the districts those ten loans come from, I need: the district with the most inhabitants (if two districts tie on inhabitants, the one with the smaller district id counts as more populous), that district's number of inhabitants, and the average salary across those districts rounded to two decimals.",
+    "evidence": "Weekly statement issuance means account issuance frequency 'POPLATEK TYDNE'. A district's inhabitants are its number of inhabitants, and its average salary is its average yearly salary.",
+    "SQL": "WITH ranked AS ( SELECT l.loan_id, a.district_id, ROW_NUMBER() OVER (ORDER BY l.amount DESC, l.loan_id ASC) AS rn FROM loan AS l JOIN account AS a ON a.account_id = l.account_id WHERE l.duration = 24 AND a.frequency = 'POPLATEK TYDNE' ), top10 AS ( SELECT * FROM ranked WHERE rn <= 10 ), districts AS ( SELECT d.district_id, d.A2 AS district_name, CAST(d.A4 AS INTEGER) AS inhabitants, d.A11 AS avg_salary FROM district AS d JOIN (SELECT DISTINCT district_id FROM top10) AS t ON t.district_id = d.district_id ) SELECT (SELECT district_name FROM districts ORDER BY inhabitants DESC, district_id ASC LIMIT 1) AS most_populous_district, (SELECT inhabitants FROM districts ORDER BY inhabitants DESC, district_id ASC LIMIT 1) AS inhabitants, (SELECT ROUND(AVG(avg_salary), 2) FROM districts) AS avg_district_salary;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 240,
+    "db_id": "formula_1",
+    "question": "By what percentage was Paul di Resta's fastest-lap speed in race 853 higher than in race 854? Use the speed in race 854 as the baseline and round to two decimals.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(100.0 * (MAX(CASE WHEN r.raceId = 853 THEN CAST(r.fastestLapSpeed AS DECIMAL(12,4)) END) - MAX(CASE WHEN r.raceId = 854 THEN CAST(r.fastestLapSpeed AS DECIMAL(12,4)) END)) / NULLIF(MAX(CASE WHEN r.raceId = 854 THEN CAST(r.fastestLapSpeed AS DECIMAL(12,4)) END), 0), 2) FROM drivers AS d JOIN results AS r ON r.driverId = d.driverId WHERE d.forename = 'Paul' AND d.surname = 'di Resta' AND r.raceId IN (853, 854)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 242,
+    "db_id": "formula_1",
+    "question": "Which driver won the most recorded races? Give their first name, last name, nationality, and highest recorded driver-standings points total.",
+    "evidence": "",
+    "SQL": "WITH wins AS (SELECT driverId, COUNT(*) AS win_count FROM results WHERE positionOrder = 1 GROUP BY driverId), winner AS (SELECT driverId FROM wins ORDER BY win_count DESC, driverId LIMIT 1) SELECT d.forename, d.surname, d.nationality, (SELECT MAX(s.points) FROM driverStandings AS s WHERE s.driverId = d.driverId) FROM winner AS w JOIN drivers AS d ON d.driverId = w.driverId",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 243,
+    "db_id": "formula_1",
+    "question": "In the 1988 Australian Grand Prix, by what percentage was the winner's elapsed time shorter than the last full-distance finisher's? Use the last finisher's time as denominator and round to two decimals.",
+    "evidence": "",
+    "SQL": "WITH finished AS ( SELECT x.positionOrder, x.milliseconds FROM results AS x JOIN races AS r ON r.raceId = x.raceId JOIN status AS s ON s.statusId = x.statusId WHERE r.name = 'Australian Grand Prix' AND r.year = 1988 AND s.status = 'Finished' AND x.milliseconds IS NOT NULL ), extremes AS ( SELECT MIN(CASE WHEN positionOrder = 1 THEN milliseconds END) AS winner_ms, MAX(CASE WHEN positionOrder = (SELECT MAX(positionOrder) FROM finished) THEN milliseconds END) AS last_ms FROM finished ) SELECT ROUND(100.0 * (last_ms - winner_ms) / NULLIF(last_ms, 0), 2) FROM extremes",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 256,
+    "db_id": "formula_1",
+    "question": "For the 2010 Formula 1 season, how many drivers did Lucas di Grassi qualify ahead of? I want a single number: the count of drivers he out-qualified over the whole season. By 'qualify ahead of' I mean recording a better qualifying position than that driver in the same race, with a lower position number being better. The 2010 season means the races held in the year 2010.",
+    "evidence": "qualifying position: the starting slot a driver earns in the qualifying session before a race",
+    "SQL": "SELECT COUNT(DISTINCT T2.driverId) AS drivers_qualified_ahead_of FROM qualifying AS T1 JOIN qualifying AS T2 ON T2.raceId = T1.raceId AND T2.position > T1.position JOIN drivers AS D ON D.driverId = T1.driverId JOIN races AS R ON R.raceId = T1.raceId WHERE D.forename = 'Lucas' AND D.surname = 'di Grassi' AND R.year = 2010;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 262,
+    "db_id": "formula_1",
+    "question": "For qualifying at the 2017 Italian Grand Prix, how many drivers set a time in the second qualifying session (Q2) faster than 1:40.000? I just need the count of drivers as a single number.",
+    "evidence": "",
+    "SQL": "SELECT COUNT(DISTINCT q.driverId) AS driver_count FROM qualifying AS q JOIN races AS r ON r.raceId = q.raceId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q2 IS NOT NULL AND q.q2 <> '' AND q.q2 < '1:40.000'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 285,
+    "db_id": "formula_1",
+    "question": "I'm writing a report on the 2017 Italian Grand Prix (the one held in the 2017 season). Could you tell me the nationality of the driver who set the fastest time in Q3, the final part of qualifying? If several drivers share the same fastest Q3 time, please give each of their nationalities.",
+    "evidence": "Q3 is the third and final part of the qualifying session.",
+    "SQL": "SELECT d.nationality FROM qualifying q JOIN races r ON r.raceId = q.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q3 IS NOT NULL AND q.q3 <> '' AND q.q3 = (SELECT MIN(q2.q3) FROM qualifying q2 JOIN races r2 ON r2.raceId = q2.raceId WHERE r2.year = 2017 AND r2.name = 'Italian Grand Prix' AND q2.q3 IS NOT NULL AND q2.q3 <> '')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 296,
+    "db_id": "student_club",
+    "question": "What is the total amount spent on Student Club events in 2019 minus the total spent on events in 2020?",
+    "evidence": "",
+    "SQL": "SELECT SUM(CASE WHEN SUBSTR(T1.event_date, 1, 4) = '2019' THEN T2.spent ELSE 0 END) - SUM(CASE WHEN SUBSTR(T1.event_date, 1, 4) = '2020' THEN T2.spent ELSE 0 END) AS num FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 297,
+    "db_id": "student_club",
+    "question": "What note was recorded for the fundraising proceeds received on September 14, 2019?",
+    "evidence": "",
+    "SQL": "SELECT notes FROM income WHERE source = 'Fundraising' AND date_received = '2019-09-14'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 299,
+    "db_id": "student_club",
+    "question": "Which closed events are tied for the highest ratio of total spending to total budget amount?",
+    "evidence": "",
+    "SQL": "WITH ratios AS ( SELECT e.event_id, e.event_name, CAST(SUM(b.spent) AS DECIMAL(20,4)) / NULLIF(SUM(b.amount), 0) AS ratio FROM event AS e JOIN budget AS b ON b.link_to_event = e.event_id WHERE e.status = 'Closed' GROUP BY e.event_id, e.event_name HAVING SUM(b.amount) > 0 ) SELECT event_name FROM ratios WHERE ratio = (SELECT MAX(ratio) FROM ratios)",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 300,
+    "db_id": "student_club",
+    "question": "List the name of students that have attended more than 7 events.",
+    "evidence": "",
+    "SQL": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member GROUP BY T2.link_to_member HAVING COUNT(T2.link_to_event) > 7",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 305,
+    "db_id": "student_club",
+    "question": "I'm putting together a financial overview for the college that houses the Electrical and Computer Engineering Department. For each department of that college, can you tell me the total dues the club actually received from that department's enrolled members who took part in the club's events, in dollars? Please include every department of the college, showing zero if we received no such dues from it. Just the department name and the total dues per department.",
+    "evidence": "'Dues' is the income source label for membership dues a member pays to the club; 'Member' is the club position of an enrolled member, as opposed to officer or inactive positions.",
+    "SQL": "SELECT m.department, COALESCE(SUM(i.amount), 0) AS total_dues_received FROM major AS m LEFT JOIN member AS mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' LEFT JOIN income AS i ON i.link_to_member = mb.member_id AND i.source = 'Dues' AND EXISTS (SELECT 1 FROM attendance AS a WHERE a.link_to_member = mb.member_id) WHERE m.college IN (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department') GROUP BY m.department ORDER BY m.department;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 310,
+    "db_id": "student_club",
+    "question": "For every budget review event the club has held, can you give me the event name, its location, and the number of members who attended? I need this for the year-end report.",
+    "evidence": "'Budget' is the club's event type for its budget review events, such as the Fall Budget Review and the Spring Budget Review.",
+    "SQL": "SELECT e.event_name, e.location, COUNT(a.link_to_member) AS attended FROM event e LEFT JOIN attendance a ON e.event_id = a.link_to_event WHERE e.type = 'Budget' GROUP BY e.event_id, e.event_name, e.location",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 318,
+    "db_id": "student_club",
+    "question": "What is the date of the Vice President's most recent expense on record, and what is the total cost of all expenses incurred on that date? Consider all expenses on record with no earlier cut-off, and give the total exactly as it appears in the records, without rounding.",
+    "evidence": "Vice President is a position of the Student Club.",
+    "SQL": "SELECT e.expense_date, SUM(e.cost) AS total_cost FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.position = 'Vice President' AND e.expense_date = (SELECT MAX(e2.expense_date) FROM expense e2 JOIN member m2 ON m2.member_id = e2.link_to_member WHERE m2.position = 'Vice President') GROUP BY e.expense_date",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 332,
+    "db_id": "superhero",
+    "question": "Among Marvel Comics superheroes with a known eye colour, rank the eye colours by number of superheroes. Give each colour, its hero count, and its rank, most common first; break display-order ties alphabetically.",
+    "evidence": "",
+    "SQL": "WITH colour_counts AS (SELECT c.colour AS eye_colour, COUNT(*) AS hero_count FROM superhero AS s JOIN colour AS c ON c.id = s.eye_colour_id JOIN publisher AS p ON p.id = s.publisher_id WHERE p.publisher_name = 'Marvel Comics' AND c.colour <> 'No Colour' GROUP BY c.colour) SELECT eye_colour, hero_count, RANK() OVER (ORDER BY hero_count DESC) AS popularity_rank FROM colour_counts ORDER BY hero_count DESC, eye_colour",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 333,
+    "db_id": "superhero",
+    "question": "List the superheroes from Marvel Comics who have the super power of 'Super Strength'.",
+    "evidence": "",
+    "SQL": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_power AS T2 INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.id = T2.hero_id)AND EXISTS (SELECT 1 FROM publisher AS T4 WHERE T4.publisher_name = 'Marvel Comics' AND T1.publisher_id = T4.id)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 334,
+    "db_id": "superhero",
+    "question": "What percentage of all superheroes have Neutral alignment, and how many of those Neutral superheroes were published by Marvel Comics? Round the percentage to two decimals.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2), SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) FROM superhero AS s LEFT JOIN alignment AS a ON a.id = s.alignment_id LEFT JOIN publisher AS p ON p.id = s.publisher_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 336,
+    "db_id": "superhero",
+    "question": "Among superheroes from 170 through 190 cm tall whose recorded eye-colour category is unknown, list their names.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.height_cm BETWEEN 170 AND 190 AND T2.colour = 'No Colour'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 338,
+    "db_id": "superhero",
+    "question": "What known full names belong to superheroes tied for the highest strength attribute value?",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT s.full_name FROM superhero AS s JOIN hero_attribute AS ha ON ha.hero_id = s.id JOIN attribute AS a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = ( SELECT MAX(ha2.attribute_value) FROM hero_attribute AS ha2 JOIN attribute AS a2 ON a2.id = ha2.attribute_id WHERE a2.attribute_name = 'Strength' ) AND s.full_name IS NOT NULL AND s.full_name <> '-' ORDER BY s.full_name ASC",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 342,
+    "db_id": "superhero",
+    "question": "Which publisher has more superheroes, DC Comics or Marvel Comics, and by how many? Return Tie if their counts are equal.",
+    "evidence": "",
+    "SQL": "WITH counts AS (SELECT SUM(CASE WHEN p.publisher_name = 'DC Comics' THEN 1 ELSE 0 END) AS dc, SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS marvel FROM superhero AS s JOIN publisher AS p ON p.id = s.publisher_id) SELECT CASE WHEN dc > marvel THEN 'DC Comics' WHEN marvel > dc THEN 'Marvel Comics' ELSE 'Tie' END, ABS(dc - marvel) FROM counts",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 343,
+    "db_id": "superhero",
+    "question": "I'm comparing Marvel and DC rosters and want to quantify how tall Marvel's roster is for characters whose abilities DC cannot match. What is the average height, in centimetres, of Marvel Comics characters who have at least one power that no DC Comics character has? Only characters with a measured height count.",
+    "evidence": "A \"power\" is any single ability listed for a character in the database.",
+    "SQL": "SELECT AVG(s.height_cm) AS average_height_cm FROM superhero AS s JOIN publisher AS p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power AS hp WHERE hp.hero_id = s.id AND NOT EXISTS (SELECT 1 FROM hero_power AS hp2 JOIN superhero AS s2 ON s2.id = hp2.hero_id JOIN publisher AS p2 ON p2.id = s2.publisher_id WHERE p2.publisher_name = 'DC Comics' AND hp2.power_id = hp.power_id))",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 361,
+    "db_id": "superhero",
+    "question": "How many heroes published by Blackwulf's publisher have an eye colour that at least one hero from a different publisher also has? By \"that publisher's heroes\" I mean all of its heroes, not just Blackwulf. A different publisher means any other publisher, and heroes with no publisher listed shouldn't count as coming from a different publisher. I just want that single count back.",
+    "evidence": "Eye colour: the colour of a hero's eyes as catalogued for that hero.",
+    "SQL": "WITH blk AS (SELECT publisher_id AS pid FROM superhero WHERE superhero_name = 'Blackwulf') SELECT COUNT(*) AS hero_count FROM superhero m WHERE m.publisher_id = (SELECT pid FROM blk) AND m.eye_colour_id IN (SELECT d.eye_colour_id FROM superhero d WHERE d.publisher_id IS NOT NULL AND d.publisher_id <> (SELECT pid FROM blk))",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 366,
+    "db_id": "superhero",
+    "question": "I'm putting together a physical profile of the green-skinned villain corner of the universe for a fan wiki page. Could you tell me the average height in centimetres and the average weight in kilograms of the green-skinned villains? Please average only over the characters whose measurement is actually on record - a character with no recorded height or weight shouldn't drag the average down - and round each average to two decimals. I just need those two numbers.",
+    "evidence": "By 'villain' I mean a character whose alignment is Bad, and by 'green-skinned' I mean a character whose skin colour is Green. Height in centimetres and weight in kilograms are the character's height_cm and weight_kg as commonly understood physical measurements.",
+    "SQL": "SELECT ROUND(AVG(CASE WHEN T1.height_cm > 0 THEN T1.height_cm END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN T1.weight_kg > 0 THEN T1.weight_kg END), 2) AS avg_weight_kg FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'Bad' AND T3.colour = 'Green'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 380,
+    "db_id": "superhero",
+    "question": "I'm comparing the builds of heroes whose power sets overlap with 3-D Man's. What is the average weight in kg of the heroes other than 3-D Man that share at least one superpower with him? Please round it to two decimal places, leave out any heroes whose weight isn't recorded, and return just that single number.",
+    "evidence": "",
+    "SQL": "SELECT ROUND(AVG(weight_kg), 2) AS average_weight_kg FROM superhero WHERE superhero_name <> '3-D Man' AND weight_kg > 0 AND id IN (SELECT hero_id FROM hero_power WHERE power_id IN (SELECT power_id FROM hero_power WHERE hero_id = (SELECT id FROM superhero WHERE superhero_name = '3-D Man')))",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 383,
+    "db_id": "thrombosis_prediction",
+    "question": "Across laboratory records with PLT > 400 for female patients whose patient profile lists an SLE diagnosis, what is the average ALB value rounded to four decimal places?",
+    "evidence": "",
+    "SQL": "SELECT ROUND(AVG(CAST(l.ALB AS DECIMAL(10, 4))), 4) FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE l.PLT > 400 AND ((',' || REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(COALESCE(p.Diagnosis, ''), CHAR(13), ','), CHAR(10), ','), CHAR(29), ','), CHAR(11), ','), '  ', ','), ' ', '') || ',') LIKE '%,SLE,%' OR (',' || REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(COALESCE(p.Diagnosis, ''), CHAR(13), ','), CHAR(10), ','), CHAR(29), ','), CHAR(11), ','), '  ', ','), ' ', '') || ',') LIKE '%,SLE(%') AND p.SEX = 'F'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 384,
+    "db_id": "thrombosis_prediction",
+    "question": "How many distinct patients with a triglyceride result of at least 200 were older than 50 on 2026-10-09?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(*) FROM Patient AS p WHERE p.Birthday < '1976-10-09' AND EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.ID = p.ID AND l.TG >= 200)",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 388,
+    "db_id": "thrombosis_prediction",
+    "question": "How many distinct patients have at least one positive CRP laboratory result and no recorded patient description?",
+    "evidence": "Plus-marked CRP results indicate positivity.",
+    "SQL": "SELECT COUNT(DISTINCT p.ID) FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE l.CRP LIKE '%+' AND p.Description IS NULL",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 394,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm studying antibody and platelet profiles in mixed connective tissue disease (MCTD). Can you tell me how many patients diagnosed with MCTD alone - meaning MCTD is their only recorded diagnosis - have had at least one platelet reading within the normal range and at least one anti-RNP antibody level above 5 (strictly greater than 5)? I just need the patient count.",
+    "evidence": "A platelet level within the normal range means from 100 to 400, both ends included; below 100 or above 400 is outside the normal range.",
+    "SQL": "SELECT COUNT(DISTINCT T1.ID) AS patient_count FROM Patient AS T1 WHERE T1.Diagnosis = 'MCTD' AND T1.ID IN (SELECT ID FROM Laboratory WHERE PLT BETWEEN 100 AND 400) AND T1.ID IN (SELECT ID FROM Laboratory WHERE CAST(RNP AS REAL) > 5)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 396,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm reviewing autoimmune antibody profiles in our thrombosis registry. Among the female patients who were admitted to the hospital as inpatients, I need to find the laboratory test record with the highest anti-DNA antibody level, for a case review. Please give me the patient ID, the laboratory test date of that record, and the anti-DNA antibody level reported in it - nothing else. Order the results by patient ID, and if several lab test records share the highest level, list each of them.",
+    "evidence": "Anti-DNA antibody level means the anti-DNA test result recorded in the laboratory tests.",
+    "SQL": "SELECT p.ID, l.Date, l.DNA AS anti_dna FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND p.Admission = '+' AND l.DNA IS NOT NULL AND CAST(l.DNA AS REAL) = (SELECT MAX(CAST(l2.DNA AS REAL)) FROM Laboratory l2 JOIN Patient p2 ON p2.ID = l2.ID WHERE p2.SEX = 'F' AND p2.Admission = '+' AND l2.DNA IS NOT NULL) ORDER BY p.ID",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 403,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm putting together a demographic summary of our low-albumin patients. Could you tell me how many patients with an albumin measurement below 3.5 are female and how many are male? I'd like one row per sex group showing the sex (F or M) and the number of patients in that group.",
+    "evidence": "F stands for female and M stands for male.",
+    "SQL": "SELECT T1.SEX AS sex, COUNT(DISTINCT T1.ID) AS patient_count FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.ALB < 3.5 AND T1.SEX IN ('F','M') GROUP BY T1.SEX ORDER BY T1.SEX",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 410,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm putting together a monitoring checklist for SLE patients. Among the thrombotic episodes recorded for patients diagnosed with SLE, which single symptom appears most frequently? I just need the symptom name back. Please count all recorded episodes with no date restriction. If two symptoms are equally frequent, give the one that comes first alphabetically. Note that a patient counts as having SLE only if their own diagnosis record names SLE among their diseases.",
+    "evidence": "SLE: systemic lupus erythematosus, an autoimmune disease. Thrombotic episode: an episode in which the patient experienced thrombosis.",
+    "SQL": "WITH episodes AS (SELECT e.Symptoms FROM Examination e JOIN Patient p ON e.ID = p.ID WHERE Instr(p.Diagnosis, 'SLE') > 0 AND e.Thrombosis > 0) SELECT Symptoms FROM episodes GROUP BY Symptoms HAVING COUNT(*) = (SELECT MAX(n) FROM (SELECT COUNT(*) AS n FROM episodes GROUP BY Symptoms)) ORDER BY Symptoms LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 414,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm reviewing thrombosis ward patients and need a chart-review list. Can you give me, for every patient who had a single lab visit where the panel showed both an LDH result strictly between 600 and 800 and urine protein of 300 mg/dL or more, the patient ID and their completed age in years as of 2026-10-09? If any one visit's panel shows both findings, that patient qualifies. Please note that a proteinuria result reported as \"at least\" a level counts at that stated level (e.g., \"at least 300\" counts as 300 mg/dL or more), and a plain number is in mg/dL. Nothing else needed, just patient ID and completed age.",
+    "evidence": "Proteinuria result codes: '-' means negative, 'TR' means trace.",
+    "SQL": "SELECT p.ID, CAST(SUBSTR('2026-10-09', 1, 4) AS INTEGER) - CAST(SUBSTR(CAST(p.Birthday AS CHAR(10)), 1, 4) AS INTEGER) - CASE WHEN SUBSTR('2026-10-09', 6, 5) < SUBSTR(CAST(p.Birthday AS CHAR(10)), 6, 5) THEN 1 ELSE 0 END AS age FROM Patient AS p WHERE p.Birthday IS NOT NULL AND EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.ID = p.ID AND l.LDH > 600 AND l.LDH < 800 AND CAST(REPLACE(REPLACE(CAST(l.`U-PRO` AS TEXT), '>', ''), '=', '') AS REAL) >= 300) ORDER BY p.ID",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 416,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm reviewing renal function in the thrombosis cohort and want to compare how often creatinine runs out of the normal range between men and women. For each sex (M and F), please give me: the number of patients of that sex with at least one creatinine result out of the normal range, the total number of patients of that sex, and the share those patients represent of that sex's total as a percentage rounded to one decimal place. Rules: out of the normal range means a creatinine result of 1.5 or higher; the total per sex counts every patient of that sex on file whether or not any lab result exists for them.",
+    "evidence": "Creatinine out of the normal range: a CRE value of 1.5 or higher. Male is SEX = 'M'; female is SEX = 'F'.",
+    "SQL": "SELECT P.SEX AS sex, COUNT(DISTINCT CASE WHEN L.CRE >= 1.5 THEN P.ID END) AS out_of_range_patients, COUNT(DISTINCT P.ID) AS total_patients, ROUND(100.0*COUNT(DISTINCT CASE WHEN L.CRE >= 1.5 THEN P.ID END)/COUNT(DISTINCT P.ID),1) AS share_pct FROM Patient AS P LEFT JOIN Laboratory AS L ON P.ID = L.ID WHERE P.SEX IN ('M','F') GROUP BY P.SEX ORDER BY P.SEX",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 425,
+    "db_id": "thrombosis_prediction",
+    "question": "For patients admitted to the hospital, how many never had an alkaliphosphatase level above the normal ceiling in their lab results? I just need that single count.",
+    "evidence": "A patient is admitted when their status is anything other than the outpatient-clinic code; the outpatient-clinic code is '-' and admitted is '+'. A normal alkaliphosphatase level is below 300; a level of 300 or more is above the normal ceiling.",
+    "SQL": "SELECT COUNT(*) AS admitted_never_high_alp FROM Patient WHERE Admission <> '-' AND NOT EXISTS (SELECT 1 FROM Laboratory WHERE Laboratory.ID = Patient.ID AND ALP >= 300)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 427,
+    "db_id": "thrombosis_prediction",
+    "question": "I'd like to see how severe anemia is distributed across the sexes in the registry. Please give me, for each sex, the number of patients of that sex who ever showed severe anemia on any lab test, with the rows labeled 'female' and 'male'.",
+    "evidence": "Severe anemia means a hemoglobin value below 7.0 g/dL on a lab test.",
+    "SQL": "SELECT CASE p.SEX WHEN 'F' THEN 'female' WHEN 'M' THEN 'male' END AS sex, COUNT(DISTINCT p.ID) AS severe_anemia_patients FROM Patient AS p INNER JOIN Laboratory AS l ON l.ID = p.ID WHERE l.HGB < 7.0 GROUP BY p.SEX HAVING p.SEX IN ('F','M')",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 449,
+    "db_id": "thrombosis_prediction",
+    "question": "I'm putting together a renal-involvement review. Could you pull the demographics of patients who show both marked tissue damage and clinically significant proteinuria? Specifically, I need the patient ID, sex, and birthday of every patient who has at least one LDH result of 500 or higher and at least one urinary protein result of 100 mg/dL or more. A few details: an LDH of exactly 500 counts, and a urinary protein of exactly 100 mg/dL counts. The qualifying LDH and the qualifying urinary protein don't have to come from the same lab visit. Please give me one row per patient, ordered by patient ID, and nothing beyond those three fields.",
+    "evidence": "Urinary protein is reported in mg/dL; a dipstick grade may carry the equivalent concentration in mg/dL in parentheses, e.g. '+2(100)' is 100 mg/dL. A result written as '>=' followed by a value means at least that many mg/dL, e.g. '>=300' is 300 mg/dL or more. 'TR' means a trace and '-' means none detected; any other marker is not a quantified mg/dL concentration. An LDH of 500 or higher is outside the normal range.",
+    "SQL": "SELECT DISTINCT p.ID, p.SEX, p.Birthday FROM Patient AS p WHERE EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.ID = p.ID AND l.LDH >= 500) AND EXISTS (SELECT 1 FROM Laboratory AS u WHERE u.ID = p.ID AND CASE WHEN u.`U-PRO` LIKE '%(%' THEN CAST(substr(u.`U-PRO`, instr(u.`U-PRO`, '(')+1, instr(u.`U-PRO`, ')')-instr(u.`U-PRO`, '(')-1) AS REAL) WHEN u.`U-PRO` LIKE '>=%' THEN CAST(substr(u.`U-PRO`,3) AS REAL) ELSE CAST(u.`U-PRO` AS REAL) END >= 100) ORDER BY p.ID",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 450,
+    "db_id": "thrombosis_prediction",
+    "question": "Some registered patients have unknown thrombosis status because no examination has ever been recorded under their patient number. How many of these patients are women and how many are men? Please give me one row per sex with the sex of the patients and the number of such patients of that sex, and nothing else.",
+    "evidence": "F is the code for female and M is the code for male in the patient profile.",
+    "SQL": "SELECT P.SEX AS sex, COUNT(*) AS patients FROM Patient P WHERE P.SEX IN ('F','M') AND NOT EXISTS (SELECT 1 FROM Examination E WHERE E.ID = P.ID) GROUP BY P.SEX ORDER BY P.SEX",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 451,
+    "db_id": "thrombosis_prediction",
+    "question": "I need the number of female patients whose first visit to the hospital fell in 1998 (1 January 1998 through 31 December 1998) and who were admitted to the hospital. Only count patients whose sex is recorded as female; if there is no sex entry, don't count them.",
+    "evidence": "An admission mark beginning with a plus sign means the patient was admitted to the hospital; a minus sign means the patient was followed at the outpatient clinic.",
+    "SQL": "SELECT COUNT(*) FROM `Patient` WHERE strftime('%Y', `First Date`) = '1998' AND SEX = 'F' AND `Admission` LIKE '+%'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 468,
+    "db_id": "toxicology",
+    "question": "Among molecules containing at least one single bond, what is the average number of oxygen atoms per molecule? Include molecules with no oxygen and round to four decimal places.",
+    "evidence": "The '-' bond-type symbol denotes a single bond.",
+    "SQL": "WITH molecules AS ( SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-' ), oxygen AS ( SELECT molecule_id, COUNT(*) AS n FROM atom WHERE element = 'o' GROUP BY molecule_id ) SELECT ROUND(AVG(COALESCE(oxygen.n, 0)), 4) FROM molecules LEFT JOIN oxygen ON oxygen.molecule_id = molecules.molecule_id",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 471,
+    "db_id": "toxicology",
+    "question": "How many distinct iodine atoms and distinct sulfur atoms, respectively, participate in at least one single bond?",
+    "evidence": "The '-' bond-type symbol denotes a single bond.",
+    "SQL": "SELECT COUNT(DISTINCT CASE WHEN T1.element = 'i' THEN T1.atom_id ELSE NULL END) AS iodine_nums , COUNT(DISTINCT CASE WHEN T1.element = 's' THEN T1.atom_id ELSE NULL END) AS sulfur_nums FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_type = '-'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 474,
+    "db_id": "toxicology",
+    "question": "What are the bonds that have phosphorus and nitrogen as their atom elements?",
+    "evidence": "",
+    "SQL": "SELECT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id IN (SELECT T3.bond_id FROM connected AS T3 INNER JOIN atom AS T4 ON T3.atom_id = T4.atom_id WHERE T4.element = 'p') AND T1.element = 'n'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 476,
+    "db_id": "toxicology",
+    "question": "How many atoms occur in molecules that have at least one triple bond and at least one phosphorus or bromine atom?",
+    "evidence": "The '#' bond-type symbol denotes a triple bond.",
+    "SQL": "WITH triple AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '#'), hetero AS (SELECT DISTINCT molecule_id FROM atom WHERE element IN ('p', 'br')), qualified AS (SELECT t.molecule_id FROM triple AS t JOIN hetero AS h ON h.molecule_id = t.molecule_id) SELECT COUNT(*) FROM atom AS a JOIN qualified AS q ON q.molecule_id = a.molecule_id",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 485,
+    "db_id": "toxicology",
+    "question": "I'm studying the immediate chemical environment of sulfur atoms in carcinogenic molecules. Please tell me, as a single number, how many atoms are directly bonded to a sulfur atom in carcinogenic molecules. A molecule labeled '+' is carcinogenic; a molecule labeled '-' is not.",
+    "evidence": "Sulfur refers to the element 's'. A direct bond is a bond between two atoms.",
+    "SQL": "SELECT COUNT(DISTINCT T2.atom_id2) AS atom_count FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN molecule AS M ON T1.molecule_id = M.molecule_id WHERE T1.element = 's' AND M.label = '+';",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 496,
+    "db_id": "toxicology",
+    "question": "I'm screening for molecules to flag for follow-up. Can you give me the molecule_id of the first three molecules, in alphabetical order, that are non-carcinogenic, contain at least one metal atom, and have single bonds between their atoms? Please return only the molecule ids.",
+    "evidence": "A molecule label of '-' means the molecule is non-carcinogenic. A bond type of '-' means a single bond between two atoms. The metals are sodium (na), potassium (k), calcium (ca), copper (cu), zinc (zn), tin (sn), lead (pb), magnesium (mg) and lithium (li).",
+    "SQL": "SELECT DISTINCT T1.molecule_id FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN atom AS T3 ON T1.molecule_id = T3.molecule_id WHERE T2.bond_type = '-' AND T1.label = '-' AND T3.element IN ('na','k','ca','cu','zn','sn','pb','mg','li') ORDER BY T1.molecule_id LIMIT 3",
+    "difficulty": "challenging"
+  }
+]

@@ -3,3 +3,14 @@ venv_old/
 .env
 __pycache__/
 *.pyc
+# Downloaded benchmark dataset
+benchmark/bird_package/
+benchmark/minidev.zip
+
+# Benchmark results and temporary files
+benchmark/results/
+benchmark/__pycache__/
+benchmark/superhero_retest_6.json
+
+# Backup files
+benchmark/baseline_generator_before_repair.py

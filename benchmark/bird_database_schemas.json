@@ -1,0 +1,4164 @@
+{
+  "california_schools": {
+    "frpm": [
+      {
+        "name": "CDSCode",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "Academic Year",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "County Code",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "District Code",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "School Code",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "County Name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "District Name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "School Name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "District Type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "School Type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Educational Option Type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "NSLP Provision Status",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Charter School (Y/N)",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Charter School Number",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Charter Funding Type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "IRC",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Low Grade",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "High Grade",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Enrollment (K-12)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Free Meal Count (K-12)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Percent (%) Eligible Free (K-12)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "FRPM Count (K-12)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Percent (%) Eligible FRPM (K-12)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Enrollment (Ages 5-17)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Free Meal Count (Ages 5-17)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Percent (%) Eligible Free (Ages 5-17)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "FRPM Count (Ages 5-17)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Percent (%) Eligible FRPM (Ages 5-17)",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "2013-14 CALPADS Fall 1 Certification Status",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "satscores": [
+      {
+        "name": "cds",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "rtype",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "sname",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "dname",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "cname",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "enroll12",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "NumTstTakr",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "AvgScrRead",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "AvgScrMath",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "AvgScrWrite",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "NumGE1500",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "schools": [
+      {
+        "name": "CDSCode",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "NCESDist",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "NCESSchool",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "StatusType",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "County",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "District",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "School",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Street",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "StreetAbr",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "City",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Zip",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "State",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "MailStreet",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "MailStrAbr",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "MailCity",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "MailZip",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "MailState",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Phone",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Ext",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Website",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "OpenDate",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "ClosedDate",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "Charter",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CharterNum",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "FundingType",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "DOC",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "DOCType",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SOC",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SOCType",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "EdOpsCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "EdOpsName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "EILCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "EILName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "GSoffered",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "GSserved",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Virtual",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Magnet",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Latitude",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "Longitude",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "AdmFName1",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmLName1",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmEmail1",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmFName2",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmLName2",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmEmail2",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmFName3",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmLName3",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AdmEmail3",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "LastUpdate",
+        "type": "DATE",
+        "primary_key": false
+      }
+    ]
+  },
+  "card_games": {
+    "cards": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "artist",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "asciiName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "availability",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "borderColor",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "cardKingdomFoilId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "cardKingdomId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "colorIdentity",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "colorIndicator",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "colors",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "convertedManaCost",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "duelDeck",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "edhrecRank",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "faceConvertedManaCost",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "faceName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "flavorName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "flavorText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "frameEffects",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "frameVersion",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "hand",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "hasAlternativeDeckLimit",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "hasContentWarning",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "hasFoil",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "hasNonFoil",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isAlternative",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isFullArt",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isOnlineOnly",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isOversized",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isPromo",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isReprint",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isReserved",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isStarter",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isStorySpotlight",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isTextless",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isTimeshifted",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "keywords",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "layout",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "leadershipSkills",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "life",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "loyalty",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "manaCost",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mcmId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mcmMetaId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mtgArenaId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mtgjsonV4Id",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mtgoFoilId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mtgoId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "multiverseId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "number",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "originalReleaseDate",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "originalText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "originalType",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "otherFaceIds",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "power",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "printings",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "promoTypes",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "purchaseUrls",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "rarity",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "scryfallId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "scryfallIllustrationId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "scryfallOracleId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "setCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "side",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "subtypes",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "supertypes",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "tcgplayerProductId",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "text",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "toughness",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "types",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "uuid",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "variations",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "watermark",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "foreign_data": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "flavorText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "language",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "multiverseid",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "text",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "uuid",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "legalities": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "format",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "uuid",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "rulings": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "text",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "uuid",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "set_translations": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "language",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "setCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "translation",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "sets": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "baseSetSize",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "block",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "booster",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "code",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "isFoilOnly",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isForeignOnly",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isNonFoilOnly",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isOnlineOnly",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "isPartialPreview",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "keyruneCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mcmId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "mcmIdExtras",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "mcmName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "mtgoCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "parentCode",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "releaseDate",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "tcgplayerGroupId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "totalSetSize",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "codebase_community": {
+    "badges": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "UserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Date",
+        "type": "DATETIME",
+        "primary_key": false
+      }
+    ],
+    "comments": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "PostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Score",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Text",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "CreationDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "UserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "UserDisplayName",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "postHistory": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "PostHistoryTypeId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "PostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "RevisionGUID",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "CreationDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "UserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Text",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Comment",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "UserDisplayName",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "postLinks": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "CreationDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "PostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "RelatedPostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "LinkTypeId",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "posts": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "PostTypeId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "AcceptedAnswerId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CreaionDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "Score",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ViewCount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Body",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "OwnerUserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "LasActivityDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "Title",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Tags",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AnswerCount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CommentCount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "FavoriteCount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "LastEditorUserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "LastEditDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "CommunityOwnedDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "ParentId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ClosedDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "OwnerDisplayName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "LastEditorDisplayName",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "tags": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "TagName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Count",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ExcerptPostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "WikiPostId",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "users": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Reputation",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CreationDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "DisplayName",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "LastAccessDate",
+        "type": "DATETIME",
+        "primary_key": false
+      },
+      {
+        "name": "WebsiteUrl",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Location",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "AboutMe",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Views",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "UpVotes",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "DownVotes",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "AccountId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Age",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ProfileImageUrl",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "votes": [
+      {
+        "name": "Id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "PostId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "VoteTypeId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CreationDate",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "UserId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "BountyAmount",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ]
+  },
+  "debit_card_specializing": {
+    "customers": [
+      {
+        "name": "CustomerID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Segment",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Currency",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "gasstations": [
+      {
+        "name": "GasStationID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "ChainID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Country",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Segment",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "products": [
+      {
+        "name": "ProductID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Description",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "transactions_1k": [
+      {
+        "name": "TransactionID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "Time",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "CustomerID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CardID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "GasStationID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ProductID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Amount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Price",
+        "type": "REAL",
+        "primary_key": false
+      }
+    ],
+    "yearmonth": [
+      {
+        "name": "CustomerID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Date",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "Consumption",
+        "type": "REAL",
+        "primary_key": false
+      }
+    ]
+  },
+  "european_football_2": {
+    "Country": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "League": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "country_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "Match": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "country_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "league_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "season",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "stage",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "match_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_team_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_team_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_team_goal",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_team_goal",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_X11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_X11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_Y11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_Y11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "home_player_11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_1",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_5",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_6",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_7",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_10",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "away_player_11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "goal",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "shoton",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "shotoff",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "foulcommit",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "card",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "cross",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "corner",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "possession",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "B365H",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "B365D",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "B365A",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BWH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BWD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BWA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "IWH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "IWD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "IWA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "LBH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "LBD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "LBA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "PSH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "PSD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "PSA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "WHH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "WHD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "WHA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "SJH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "SJD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "SJA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "VCH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "VCD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "VCA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "GBH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "GBD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "GBA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BSH",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BSD",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "BSA",
+        "type": "REAL",
+        "primary_key": false
+      }
+    ],
+    "Player": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "player_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "player_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "player_fifa_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "birthday",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "height",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "weight",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "Player_Attributes": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "player_fifa_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "player_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "overall_rating",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "potential",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "preferred_foot",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "attacking_work_rate",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "defensive_work_rate",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "crossing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "finishing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "heading_accuracy",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "short_passing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "volleys",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "dribbling",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "curve",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "free_kick_accuracy",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "long_passing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ball_control",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "acceleration",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "sprint_speed",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "agility",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "reactions",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "balance",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "shot_power",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "jumping",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "stamina",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "strength",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "long_shots",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "aggression",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "interceptions",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "positioning",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "vision",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "penalties",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "marking",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "standing_tackle",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "sliding_tackle",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "gk_diving",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "gk_handling",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "gk_kicking",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "gk_positioning",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "gk_reflexes",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "Team": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "team_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "team_fifa_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "team_long_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "team_short_name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "Team_Attributes": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "team_fifa_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "team_api_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlaySpeed",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlaySpeedClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlayDribbling",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlayDribblingClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlayPassing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlayPassingClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "buildUpPlayPositioningClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationPassing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationPassingClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationCrossing",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationCrossingClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationShooting",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationShootingClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "chanceCreationPositioningClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "defencePressure",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "defencePressureClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "defenceAggression",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "defenceAggressionClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "defenceTeamWidth",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "defenceTeamWidthClass",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "defenceDefenderLineClass",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "financial": {
+    "account": [
+      {
+        "name": "account_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "district_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "frequency",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "DATE",
+        "primary_key": false
+      }
+    ],
+    "card": [
+      {
+        "name": "card_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "disp_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "issued",
+        "type": "DATE",
+        "primary_key": false
+      }
+    ],
+    "client": [
+      {
+        "name": "client_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "gender",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "birth_date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "district_id",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "disp": [
+      {
+        "name": "disp_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "client_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "account_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "district": [
+      {
+        "name": "district_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "A2",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A3",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A4",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A5",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A6",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A7",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "A8",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "A9",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "A10",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "A11",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "A12",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "A13",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "A14",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "A15",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "A16",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "loan": [
+      {
+        "name": "loan_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "account_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "amount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "duration",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "payments",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "order": [
+      {
+        "name": "order_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "account_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "bank_to",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "account_to",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "amount",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "k_symbol",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "trans": [
+      {
+        "name": "trans_id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "account_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "operation",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "amount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "balance",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "k_symbol",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "bank",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "account",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ]
+  },
+  "formula_1": {
+    "circuits": [
+      {
+        "name": "circuitId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "circuitRef",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "location",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "country",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "lat",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "lng",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "alt",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "constructorResults": [
+      {
+        "name": "constructorResultsId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "constructorId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "points",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "constructorStandings": [
+      {
+        "name": "constructorStandingsId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "constructorId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "points",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "position",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "positionText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "wins",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "constructors": [
+      {
+        "name": "constructorId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "constructorRef",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "nationality",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "driverStandings": [
+      {
+        "name": "driverStandingsId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "points",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "position",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "positionText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "wins",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "drivers": [
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "driverRef",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "number",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "code",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "forename",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "surname",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "dob",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "nationality",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "lapTimes": [
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "lap",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "position",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "time",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "milliseconds",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "pitStops": [
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "stop",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "lap",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "time",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "duration",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "milliseconds",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "qualifying": [
+      {
+        "name": "qualifyId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "constructorId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "number",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "position",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "q1",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "q2",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "q3",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "races": [
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "round",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "circuitId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "time",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "results": [
+      {
+        "name": "resultId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "raceId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "driverId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "constructorId",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "number",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "grid",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "position",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "positionText",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "positionOrder",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "points",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "laps",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "time",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "milliseconds",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "fastestLap",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "rank",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "fastestLapTime",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "fastestLapSpeed",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "statusId",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "seasons": [
+      {
+        "name": "year",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "status": [
+      {
+        "name": "statusId",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "student_club": {
+    "attendance": [
+      {
+        "name": "link_to_event",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "link_to_member",
+        "type": "TEXT",
+        "primary_key": true
+      }
+    ],
+    "budget": [
+      {
+        "name": "budget_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "category",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "spent",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "remaining",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "amount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "event_status",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "link_to_event",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "event": [
+      {
+        "name": "event_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "event_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "event_date",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "location",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "expense": [
+      {
+        "name": "expense_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "expense_description",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "expense_date",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "cost",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "approved",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "link_to_member",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "link_to_budget",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "income": [
+      {
+        "name": "income_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "date_received",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "amount",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "source",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "link_to_member",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "major": [
+      {
+        "name": "major_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "major_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "department",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "college",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "member": [
+      {
+        "name": "member_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "first_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "last_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "email",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "position",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "t_shirt_size",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "phone",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "zip",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "link_to_major",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "zip_code": [
+      {
+        "name": "zip_code",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "type",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "city",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "county",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "state",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "short_state",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "superhero": {
+    "alignment": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "alignment",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "attribute": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "attribute_name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "colour": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "colour",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "gender": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "gender",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "hero_attribute": [
+      {
+        "name": "hero_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "attribute_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "attribute_value",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "hero_power": [
+      {
+        "name": "hero_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "power_id",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "publisher": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "publisher_name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "race": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "race",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "superhero": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "superhero_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "full_name",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "gender_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "eye_colour_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "hair_colour_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "skin_colour_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "race_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "publisher_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "alignment_id",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "height_cm",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "weight_kg",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "superpower": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "power_name",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "thrombosis_prediction": {
+    "Examination": [
+      {
+        "name": "ID",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Examination Date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "aCL IgG",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "aCL IgM",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "ANA",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ANA Pattern",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "aCL IgA",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "Diagnosis",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "KCT",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "RVVT",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "LAC",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Symptoms",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Thrombosis",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "Laboratory": [
+      {
+        "name": "ID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "Date",
+        "type": "DATE",
+        "primary_key": true
+      },
+      {
+        "name": "GOT",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "GPT",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "LDH",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "ALP",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "TP",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "ALB",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "UA",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "UN",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CRE",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "T-BIL",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "T-CHO",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "TG",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CPK",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "GLU",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "WBC",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "RBC",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "HGB",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "HCT",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "PLT",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "PT",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "APTT",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "FG",
+        "type": "REAL",
+        "primary_key": false
+      },
+      {
+        "name": "PIC",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "TAT",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "TAT2",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "U-PRO",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "IGG",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "IGA",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "IGM",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "CRP",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "RA",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "RF",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "C3",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "C4",
+        "type": "INTEGER",
+        "primary_key": false
+      },
+      {
+        "name": "RNP",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SM",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SC170",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SSA",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "SSB",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "CENTROMEA",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "DNA",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "DNA-II",
+        "type": "INTEGER",
+        "primary_key": false
+      }
+    ],
+    "Patient": [
+      {
+        "name": "ID",
+        "type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "SEX",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Birthday",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "Description",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "First Date",
+        "type": "DATE",
+        "primary_key": false
+      },
+      {
+        "name": "Admission",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "Diagnosis",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  },
+  "toxicology": {
+    "atom": [
+      {
+        "name": "atom_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "molecule_id",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "element",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "bond": [
+      {
+        "name": "bond_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "molecule_id",
+        "type": "TEXT",
+        "primary_key": false
+      },
+      {
+        "name": "bond_type",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "connected": [
+      {
+        "name": "atom_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "atom_id2",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "bond_id",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ],
+    "molecule": [
+      {
+        "name": "molecule_id",
+        "type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "label",
+        "type": "TEXT",
+        "primary_key": false
+      }
+    ]
+  }
+}
