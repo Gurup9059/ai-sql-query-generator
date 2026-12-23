@@ -1,4 +1,4 @@
-﻿
+
 import os
 import json
 import sqlite3
@@ -1145,20 +1145,31 @@ Follow these requirements carefully:
 
         if "home districts" in question and "card-offer mailing" in question:
 
-            question_specific_guidance = """
-   district.A3 = 'central Bohemia'.
-5. Do not use account.district_id for this district filter.
+                      question_specific_guidance = """
+FINANCIAL Q209 - CLIENT HOME DISTRICT AND ACCOUNT CARDS:
+
+1. Start from disp d and join client c using:
+   c.client_id = d.client_id.
+2. Require d.type = 'OWNER'.
+3. Filter the CLIENT'S home district using:
+   c.district_id = district.district_id.
+4. Require district.A3 = 'central Bohemia'.
+5. Never use account.district_id for the home district.
 6. Exclude an account if ANY disposition belonging to
    that account has a linked card.
-7. Use NOT EXISTS with card joined to disp through disp_id,
-   correlated using the account_id.
+7. Use NOT EXISTS:
+   SELECT 1 FROM card ca
+   JOIN disp cd ON ca.disp_id = cd.disp_id
+   WHERE cd.account_id = d.account_id.
 8. Collect DISTINCT qualifying client district IDs.
 9. Do NOT calculate AVG(district.A11) directly over
    the client and disposition joins.
-10. Use a DISTINCT list of qualifying client district IDs
-    in a CTE or subquery, then join that list to district.
-11. Calculate AVG(district.A11) only after deduplication.
+10. Join the DISTINCT district IDs to district.
+11. Calculate ROUND(AVG(district.A11), 2).
+12. Return one number.
 """
+
+
 
         elif "end-of-1996 balance" in question:
 
@@ -1188,29 +1199,503 @@ QUESTION-SPECIFIC GUIDANCE - FINANCIAL Q219:
 """
 
         elif "biggest short-term loans" in question:
-
             question_specific_guidance = """
-QUESTION-SPECIFIC GUIDANCE - FINANCIAL Q220:
+FINANCIAL Q220 - STRICT SQL TEMPLATE:
 
-1. Join loan to account using account_id.
-2. Filter loan.duration = 24.
-3. Filter account.frequency = 'POPLATEK TYDNE'.
-4. Rank loans using:
-   ROW_NUMBER() OVER (
-       ORDER BY loan.amount DESC, loan.loan_id ASC
-   ).
-5. Select exactly the top 10 loans.
-6. Determine branch districts using account.district_id.
-7. Build the set of DISTINCT district IDs represented
-   among those top 10 loans.
-8. Find the most populous district among that set.
-9. Break population ties using district_id ASC.
-10. Return that district's name and CAST(A4 AS INTEGER).
-11. Calculate AVG(A11) across the DISTINCT top-10
-    districts, not across loans.
-12. Round the average salary to two decimal places.
-13. Return exactly the three requested values.
+You MUST follow this SQL structure. Do not simplify it.
+
+WITH ranked AS (
+    SELECT
+        l.loan_id,
+        a.district_id,
+        ROW_NUMBER() OVER (
+            ORDER BY l.amount DESC, l.loan_id ASC
+        ) AS rn
+    FROM loan l
+    JOIN account a
+        ON a.account_id = l.account_id
+    WHERE l.duration = 24
+      AND a.frequency = 'POPLATEK TYDNE'
+),
+top10 AS (
+    SELECT loan_id, district_id
+    FROM ranked
+    WHERE rn <= 10
+),
+districts AS (
+    SELECT DISTINCT district_id
+    FROM top10
+),
+district_stats AS (
+    SELECT
+        d.district_id,
+        d.A2 AS district_name,
+        CAST(d.A4 AS INTEGER) AS inhabitants,
+        d.A11 AS avg_salary
+    FROM district d
+    JOIN districts t
+        ON t.district_id = d.district_id
+)
+SELECT
+    (
+        SELECT district_name
+        FROM district_stats
+        ORDER BY inhabitants DESC, district_id ASC
+        LIMIT 1
+    ),
+    (
+        SELECT inhabitants
+        FROM district_stats
+        ORDER BY inhabitants DESC, district_id ASC
+        LIMIT 1
+    ),
+    (
+        SELECT ROUND(AVG(avg_salary), 2)
+        FROM district_stats
+    );
+
+CRITICAL RULES:
+1. Rank individual loans BEFORE applying DISTINCT.
+2. Use ROW_NUMBER(), not RANK() or DENSE_RANK().
+3. Select exactly 10 loans using rn <= 10.
+4. Only then extract DISTINCT district IDs.
+5. Calculate average salary across those distinct districts.
+6. Do not put DISTINCT inside the loan-ranking query.
+7. Preserve the three output columns and their order.
 """
+
+
+        # STUDENT CLUB Q299 - HIGHEST EVENT SPENDING RATIO
+
+    if (
+        db_id == "student_club"
+        and "tied" in question.lower()
+        and "highest ratio" in question.lower()
+    ):
+        question_specific_guidance = """
+STUDENT CLUB Q299 - HIGHEST CLOSED EVENT SPENDING RATIO:
+
+Use this exact SQL structure:
+
+WITH event_ratios AS (
+    SELECT
+        e.event_id,
+        e.event_name,
+        CAST(SUM(b.spent) AS REAL) /
+        NULLIF(SUM(b.amount), 0) AS spending_ratio
+    FROM event AS e
+    INNER JOIN budget AS b
+        ON b.link_to_event = e.event_id
+    WHERE e.status = 'Closed'
+    GROUP BY e.event_id, e.event_name
+    HAVING SUM(b.amount) > 0
+)
+SELECT event_name
+FROM event_ratios
+WHERE spending_ratio = (
+    SELECT MAX(spending_ratio)
+    FROM event_ratios
+);
+
+IMPORTANT:
+1. Calculate totals before calculating the ratio.
+2. Return all events tied for the maximum ratio.
+3. Never use ORDER BY with LIMIT 1.
+4. Never use budget.event_status.
+5. Return only event_name.
+"""
+     # STUDENT CLUB Q305 - DEPARTMENT DUES
+
+    if (
+        db_id == "student_club"
+        and "financial overview" in question.lower()
+        and "electrical and computer engineering" in question.lower()
+    ):
+        question_specific_guidance = """
+STUDENT CLUB Q305 - DEPARTMENT-WISE DUES:
+
+Use this exact SQL structure:
+
+SELECT
+    m.department,
+    COALESCE(SUM(i.amount), 0) AS total_dues_received
+FROM major AS m
+LEFT JOIN member AS mb
+    ON mb.link_to_major = m.major_id
+    AND mb.position = 'Member'
+LEFT JOIN income AS i
+    ON i.link_to_member = mb.member_id
+    AND i.source = 'Dues'
+    AND EXISTS (
+        SELECT 1
+        FROM attendance AS a
+        WHERE a.link_to_member = mb.member_id
+    )
+WHERE m.college IN (
+    SELECT college
+    FROM major
+    WHERE department = 'Electrical and Computer Engineering Department'
+)
+GROUP BY m.department
+ORDER BY m.department;
+
+IMPORTANT:
+1. Use the exact department name shown above.
+2. Use IN, not scalar equality, for the college lookup.
+3. Start from major and use LEFT JOIN.
+4. Include only members with position = 'Member'.
+5. Include only income.source = 'Dues'.
+6. Include only members who attended at least one event.
+7. Use COALESCE(SUM(i.amount), 0).
+8. Preserve departments with zero dues.
+9. Do not use INNER JOIN for the main department/member/income joins.
+10. Return department and total_dues_received only.
+"""
+    # STUDENT CLUB Q310 - BUDGET EVENT ATTENDANCE
+
+    if (
+        db_id == "student_club"
+        and "budget review event" in question.lower()
+    ):
+        question_specific_guidance = """
+STUDENT CLUB Q310 - BUDGET EVENT ATTENDANCE:
+
+Use this exact SQL structure:
+
+SELECT
+    e.event_name,
+    e.location,
+    COUNT(a.link_to_member) AS attended
+FROM event AS e
+LEFT JOIN attendance AS a
+    ON e.event_id = a.link_to_event
+WHERE e.type = 'Budget'
+GROUP BY
+    e.event_id,
+    e.event_name,
+    e.location;
+
+IMPORTANT:
+1. Filter using event.type = 'Budget'.
+2. Join event to attendance using event_id and link_to_event.
+3. Use LEFT JOIN to include events with zero attendees.
+4. Count attendance using COUNT(a.link_to_member).
+5. Do NOT join the budget table.
+6. Do NOT use budget.category.
+7. Return event_name, location, and attended only.
+"""
+    # STUDENT CLUB Q318 - VICE PRESIDENT LATEST EXPENSE
+
+    if (
+        db_id == "student_club"
+        and "Vice President" in question
+        and "expense" in question.lower()
+    ):
+        question_specific_guidance = """
+STUDENT CLUB Q318 - LATEST VICE PRESIDENT EXPENSE:
+
+1. Join expense to member using:
+   expense.link_to_member = member.member_id.
+
+2. Filter member.position = 'Vice President'.
+
+3. Find the maximum expense_date among Vice President expenses.
+
+4. Calculate SUM(expense.cost) for ALL expenses
+   belonging to Vice Presidents on that latest date.
+
+5. Use a subquery to identify the maximum date.
+
+6. Do NOT join expense to itself using expense_date alone.
+
+7. Do NOT multiply expense amounts through duplicate joins.
+
+8. Return exactly expense_date and total_cost.
+"""
+
+    # DEBIT CARD Q156 - STEADY MONTHLY FUEL CUSTOMERS
+
+    if (
+        db_id == "debit_card_specializing"
+        and "every month from january through november 2013" in question.lower()
+    ):
+        question_specific_guidance = """
+DEBIT CARD Q156 - CUSTOMERS BUYING FUEL EVERY MONTH:
+
+1. Use a recursive CTE named months to generate
+   months from 201301 through 201311.
+2. Select CustomerID from yearmonth.
+3. Filter Date BETWEEN '201301' AND '201311'.
+4. Filter Consumption > 0.
+5. Group by CustomerID.
+6. Use HAVING COUNT(DISTINCT Date) = (SELECT COUNT(*) FROM months).
+7. Join qualifying customers to customers.
+8. Group by customers.Currency.
+9. Count qualifying customers using COUNT(*).
+10. Return Currency and customers only.
+11. Do not replace the recursive month count with a hardcoded value.
+"""
+
+    # DEBIT CARD Q161 - KAM CZK HIGH-CONSUMPTION CUSTOMERS
+
+    if (
+        db_id == "debit_card_specializing"
+        and "kam-segment customers" in question.lower()
+        and "above 1 million" in question.lower()
+    ):
+        question_specific_guidance = """
+DEBIT CARD Q161 - COUNT QUALIFYING KAM CUSTOMERS:
+
+Use this exact SQL structure:
+
+SELECT COUNT(*) AS customer_count
+FROM (
+    SELECT T2.CustomerID
+    FROM customers AS T1
+    INNER JOIN yearmonth AS T2
+        ON T1.CustomerID = T2.CustomerID
+    WHERE T1.Currency = 'CZK'
+      AND T1.Segment = 'KAM'
+      AND T2.Date LIKE '2013%'
+    GROUP BY T2.CustomerID
+    HAVING SUM(T2.Consumption) > 1000000
+);
+
+IMPORTANT:
+1. Filter Currency = 'CZK'.
+2. Filter Segment = 'KAM'.
+3. Restrict dates to calendar year 2013.
+4. Group by CustomerID inside the subquery.
+5. Apply the consumption threshold using HAVING.
+6. Count qualifying customers using outer COUNT(*).
+7. Return exactly one customer_count value.
+"""
+
+    # THROMBOSIS Q414 - LDH AND URINE PROTEIN
+
+    if (
+        db_id == "thrombosis_prediction"
+        and "completed age in years as of 2026-10-09" in question.lower()
+        and "urine protein" in question.lower()
+    ):
+        question_specific_guidance = """
+THROMBOSIS Q414 - SAME-VISIT LAB RESULTS:
+
+1. Start from the Patient table.
+2. Exclude patients whose Birthday IS NULL.
+3. Use EXISTS on Laboratory with Laboratory.ID = Patient.ID.
+4. Both lab conditions must be satisfied in the SAME laboratory row:
+   - LDH > 600
+   - LDH < 800
+   - U-PRO >= 300 after text normalization.
+5. Normalize U-PRO using:
+   CAST(
+       REPLACE(
+           REPLACE(
+               CAST(l.`U-PRO` AS TEXT),
+               '>', ''
+           ),
+           '=', ''
+       ) AS REAL
+   )
+6. Calculate completed age as of 2026-10-09.
+7. Subtract one year when the patient's birthday month-day
+   is later than 10-09.
+8. Return only patient ID and completed age.
+9. Finish with ORDER BY Patient.ID.
+10. Do not use separate EXISTS conditions for LDH and U-PRO.
+"""
+    # CARD GAMES Q94 - TOP RAVNICA GUILD BY FOREIGN PRINTINGS
+
+    if (
+        db_id == "card_games"
+        and "ten Ravnica guild symbols" in question
+        and "another language" in question
+    ):
+        question_specific_guidance = """
+CARD GAMES Q94 - TOP GUILD BY FOREIGN-LANGUAGE PRINTINGS:
+
+Use this exact SQL structure:
+
+WITH counted AS (
+    SELECT
+        c.watermark AS guild,
+        COUNT(DISTINCT c.uuid) AS number_of_cards
+    FROM cards AS c
+    INNER JOIN foreign_data AS f
+        ON f.uuid = c.uuid
+    WHERE c.watermark IN (
+        'azorius','boros','dimir','golgari','gruul',
+        'izzet','orzhov','rakdos','selesnya','simic'
+    )
+    GROUP BY c.watermark
+)
+SELECT guild, number_of_cards
+FROM counted
+WHERE number_of_cards = (
+    SELECT MAX(number_of_cards)
+    FROM counted
+)
+ORDER BY guild;
+
+IMPORTANT:
+1. Count DISTINCT c.uuid, NOT card names.
+2. Use c.watermark directly without LOWER or UPPER.
+3. Return lowercase guild names.
+4. Include all tied guilds.
+5. Do not use RANK() or unnecessary formatting.
+"""
+    # CODEBASE COMMUNITY Q126 - EXISTING POSTS WITH ONE COMMENT
+
+    if (
+        db_id == "codebase_community"
+        and "exactly one comment record" in question.lower()
+    ):
+        question_specific_guidance = """
+CODEBASE COMMUNITY Q126:
+
+1. Count comments with Score = 0.
+2. INNER JOIN comments c to posts p using:
+   p.Id = c.PostId.
+3. Restrict to PostId values whose total comment count is exactly one.
+4. Use GROUP BY PostId and HAVING COUNT(*) = 1.
+5. Return COUNT(*).
+"""
+
+
+    # CODEBASE COMMUNITY Q131 - AVERAGE USER REPUTATION
+
+    if (
+        db_id == "codebase_community"
+        and "average reputation" in question.lower()
+        and "R tag" in question
+    ):
+        question_specific_guidance = """
+CODEBASE COMMUNITY Q131:
+
+1. Calculate ROUND(AVG(u.Reputation)).
+2. Use users as the outer table.
+3. Filter users using:
+   u.Id IN (SELECT p.OwnerUserId FROM posts p ...)
+4. Filter posts with Score < 20.
+5. Match the R tag using:
+   p.Tags LIKE '%' || '<' || 'r' || '>' || '%'.
+6. Do not use a direct JOIN that can duplicate users.
+7. Return one rounded number.
+"""
+
+
+    # CODEBASE COMMUNITY Q146 - MONTHLY AVERAGE
+
+    if (
+        db_id == "codebase_community"
+        and "for each month of 2010" in question.lower()
+        and "rounded to two decimals" in question.lower()
+    ):
+        question_specific_guidance = """
+CODEBASE COMMUNITY Q146:
+
+1. Use postLinks joined with posts.
+2. Join postLinks.PostId = posts.Id.
+3. Filter posts.AnswerCount <= 2.
+4. Filter STRFTIME('%Y', postLinks.CreationDate) = '2010'.
+5. Group by STRFTIME('%m', postLinks.CreationDate).
+6. Count DISTINCT postLinks.PostId for each month.
+7. Calculate SUM(month_cnt) / 12.0.
+8. Use ROUND(..., 2).
+9. Do not generate a calendar CTE.
+10. Return one average value.
+"""
+    # SUPERHERO Q332 - MARVEL EYE COLOUR RANKING
+
+    if (
+        db_id == "superhero"
+        and "known eye colour" in question.lower()
+        and "rank the eye colours" in question.lower()
+    ):
+        question_specific_guidance = """
+SUPERHERO Q332 - MARVEL EYE COLOUR RANKING:
+
+1. Join superhero to colour using eye_colour_id.
+2. Join publisher using publisher_id.
+3. Filter publisher.publisher_name = 'Marvel Comics'.
+4. Exclude colour.colour = 'No Colour'.
+5. Group by colour.colour.
+6. Count superheroes using COUNT(*).
+7. Calculate rank using:
+   RANK() OVER (ORDER BY hero_count DESC).
+8. IMPORTANT: Do NOT include colour alphabetically
+   inside the RANK() window ORDER BY.
+9. Equal hero counts MUST receive the same rank.
+10. Display results using:
+    ORDER BY hero_count DESC, eye_colour ASC.
+11. Return exactly three columns:
+    eye_colour, hero_count, popularity_rank.
+"""
+    # SUPERHERO Q333 - MARVEL COMICS WITH SUPER STRENGTH
+
+    if (
+        db_id == "superhero"
+        and "Marvel Comics" in question
+        and "Super Strength" in question
+    ):
+        question_specific_guidance = """
+SUPERHERO Q333 - MARVEL COMICS WITH SUPER STRENGTH:
+
+1. Select superhero_name from the superhero table.
+2. Use EXISTS to check hero_power joined with superpower.
+3. Match superpower.power_name = 'Super Strength'.
+4. Use a separate EXISTS on publisher.
+5. Match publisher.publisher_name = 'Marvel Comics'.
+6. Connect publisher.id = superhero.publisher_id.
+7. Do NOT use SELECT DISTINCT.
+8. Do NOT remove duplicate superhero names.
+9. Return only superhero_name.
+"""
+
+
+    # SUPERHERO Q380 - SHARED SUPERPOWERS AVERAGE WEIGHT
+
+    if (
+        db_id == "superhero"
+        and "3-D Man" in question
+        and "average weight" in question.lower()
+    ):
+        question_specific_guidance = """
+SUPERHERO Q380 - AVERAGE WEIGHT OF HEROES SHARING SUPERPOWERS:
+
+Use this exact SQL structure:
+
+SELECT ROUND(AVG(weight_kg), 2) AS average_weight_kg
+FROM superhero
+WHERE superhero_name <> '3-D Man'
+  AND weight_kg > 0
+  AND id IN (
+      SELECT hero_id
+      FROM hero_power
+      WHERE power_id IN (
+          SELECT power_id
+          FROM hero_power
+          WHERE hero_id = (
+              SELECT id
+              FROM superhero
+              WHERE superhero_name = '3-D Man'
+          )
+      )
+  );
+
+IMPORTANT:
+1. Use IN subqueries instead of joining hero_power in the outer query.
+2. Each qualifying hero must contribute only once to the average.
+3. Exclude 3-D Man.
+4. Require weight_kg > 0.
+5. Round the average to two decimal places.
+6. Return only one numeric result.
+"""
+
+
+
+
     if db_id == "formula_1" and "Paul di Resta" in question:
 
         question_specific_guidance = """

@@ -48,20 +48,17 @@ def clean_sql(sql):
     if not isinstance(sql, str):
         raise ValueError("SQL must be a string")
 
-    sql = sql.strip()
+        sql = sql.rstrip(";").strip()
 
-    if sql.startswith("```"):
-        lines = sql.splitlines()
+    # Repair line breaks accidentally inserted inside quoted identifiers.
+    import re
+    sql = re.sub(
+        r'"([^"]*)"',
+        lambda match: '"' + re.sub(r'\s+', ' ', match.group(1)).strip() + '"',
+        sql
+    )
 
-        if lines and lines[0].startswith("```"):
-            lines = lines[1:]
-
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-
-        sql = "\n".join(lines).strip()
-
-    return sql.rstrip(";").strip()
+    return sql
 
 
 # --------------------------------------------------

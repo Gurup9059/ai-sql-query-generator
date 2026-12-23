@@ -14,3 +14,13 @@ benchmark/superhero_retest_6.json
 
 # Backup files
 benchmark/baseline_generator_before_repair.py
+
+# Temporary backup files
+*_backup.py
+*backup*.json
+
+# Individual benchmark test files
+benchmark/q*_test.json
+
+# Full downloaded benchmark dataset
+benchmark/bird_mini_dev_full.json

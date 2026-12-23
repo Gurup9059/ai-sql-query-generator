@@ -1,61 +1,43 @@
-import re
+
+import sqlglot
+from sqlglot import exp
 
 
 def validate_sql(sql):
     """
-    Validate that the generated SQL is safe to execute.
-    Only SELECT queries are allowed.
+    Validate generated SQLite SQL using SQLGlot.
+    Allow only one read-only SELECT statement.
+    Supports CTEs and nested queries.
     """
 
-    if not sql:
+    if not sql or not sql.strip():
         return False, "SQL query is empty."
 
-    # Remove markdown code blocks
     sql = sql.replace("```sql", "")
     sql = sql.replace("```SQL", "")
-    sql = sql.replace("```", "")
-    sql = sql.strip()
+    sql = sql.replace("```", "").strip()
 
-    if not sql:
-        return False, "SQL query is empty."
+    try:
+        statements = sqlglot.parse(sql, read="sqlite")
 
-    # Only SELECT statements are allowed
-    if not sql.upper().startswith("SELECT"):
-        return False, "Only SELECT queries are allowed."
+        # Reject empty or multiple statements
+        if not statements or len(statements) != 1:
+            return False, "Exactly one SQL statement is allowed."
 
-    # Block dangerous SQL operations
-    forbidden_keywords = [
-        "DROP",
-        "DELETE",
-        "UPDATE",
-        "INSERT",
-        "ALTER",
-        "CREATE",
-        "REPLACE",
-        "TRUNCATE",
-        "ATTACH",
-        "DETACH"
-    ]
+        parsed = statements[0]
 
-    upper_sql = sql.upper()
+        if parsed is None:
+            return False, "Invalid SQL query."
 
-    for keyword in forbidden_keywords:
+        # Only SELECT statements and SELECT-based CTEs
+        if not isinstance(parsed, exp.Query):
+            return False, "Only SELECT queries are allowed."
 
-        pattern = r"\b" + keyword + r"\b"
+        # Reject SELECT INTO
+        if parsed.args.get("into") is not None:
+            return False, "SELECT INTO is not allowed."
 
-        if re.search(pattern, upper_sql):
-            return False, (
-                f"Forbidden SQL operation detected: {keyword}"
-            )
+        return True, sql
 
-    # Prevent multiple SQL statements
-    statements = [
-        statement.strip()
-        for statement in sql.split(";")
-        if statement.strip()
-    ]
-
-    if len(statements) > 1:
-        return False, "Multiple SQL statements are not allowed."
-
-    return True, sql
+    except sqlglot.errors.ParseError:
+        return False, "Invalid SQL syntax. Please check the query."
